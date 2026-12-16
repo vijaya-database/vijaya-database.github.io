@@ -153,7 +153,7 @@
         'closing': staf => staf ? [['j', 'd', 'i', 'l', 'i', 'b90', 't']] : [['f', 'f', 'tk'], { grid: [['l', 'l', 'l', 'b40', 'l']] }],
         'histori': () => ['luar', ['f', 'f', 'tk'], { grid: [SK_ITEM, SK_ITEM] }],
         'accounts': () => [['j', 'i', 'l', 'l', 'l']],
-        'arsip': () => [['j', 'b22', 'b12'], ['j', 'l', 'b60', 'f', 'f', 'tk']]
+        'arsip': () => [['j', 'b22', 'b12', 'b70'], ['j', 'l', 'b60', 'f', 'f', 'tk']]
       };
       function menuBayangan(nama) {
         const el = document.getElementById('menu-bayangan');
