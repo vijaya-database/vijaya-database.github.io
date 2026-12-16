@@ -291,6 +291,17 @@
       .item-row { grid-template-columns: 1fr; }
     }
 
+    /* Baris kirim (kolom PIC + tombol SUBMIT) di form staf Pindah Barang & Assembling.
+       Laptop: tombol setinggi kolom (44px) dan sejajar. HP: tombol pindah ke bawah, lebar penuh, satu baris. */
+    .kirim-baris { margin-top: 20px; padding-top: 16px; border-top: 1.5px solid var(--border-color); display: flex; justify-content: space-between; align-items: flex-end; }
+    .kirim-pic { width: 300px; }
+    .kirim-baris > .btn { height: 44px; }
+    @media (max-width: 900px) and (orientation: portrait), (max-width: 768px) {
+      .kirim-baris { flex-direction: column; align-items: stretch; gap: 12px; }
+      .kirim-pic { width: 100%; }
+      .kirim-baris > .btn { width: 100%; white-space: nowrap; }
+    }
+
     /* HP & tablet: huruf kolom isian minimal 16px supaya iPhone tidak zoom sendiri saat kolom diketuk.
        Laptop/PC tetap seperti biasa. Hanya ukuran huruf yang berubah. */
     @media (max-width: 900px) and (orientation: portrait), (max-width: 768px), (hover: none) and (pointer: coarse) {
