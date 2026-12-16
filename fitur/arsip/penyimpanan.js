@@ -43,7 +43,8 @@
         }
         isi.innerHTML = `<div class="arsip-simpan-angka"><strong>${escapeHTML(angkaID(d.terpakai / 1048576))} MB</strong> dari ${escapeHTML(angkaID(d.jatah / 1048576, 0))} MB <span>(${escapeHTML(angkaID(p))}%)</span></div>`
           + `<div class="arsip-simpan-bar"><div class="arsip-simpan-isi-bar ${t}" style="width:${Math.max(p, 1)}%;"></div></div>`
-          + `<div class="arsip-simpan-ket">Data aktif + arsip di Supabase (paket gratis 500 MB). Saat lewat ${batas}%, bulan terlama di arsip bisa dibersihkan.</div>` + saran;
+          + `<div class="arsip-simpan-ket">Data aktif + arsip di Supabase (paket gratis 500 MB). Saat lewat ${batas}%, bulan terlama di arsip bisa dibersihkan.</div>`
+          + `<div class="arsip-simpan-ket">Dirapikan otomatis tiap malam 02.00 WIB${d.rapikanTerakhir ? ' · terakhir: ' + escapeHTML(formatWaktuIndo(d.rapikanTerakhir)) + ' WIB' : ''}.</div>` + saran;
         renderRiwayatBersih(d.riwayat || []);
       }
 

@@ -72,7 +72,7 @@
                 unlockActionButton('btn-bersih-jalan');
                 const hapus = r && r.jumlahHapus != null ? r.jumlahHapus : hasil.baris;
                 showActionSuccess('Data Berhasil Dibersihkan',
-                  `File ${file} sudah terunduh.\nDicadangkan ${angkaID(hasil.baris, 0)} baris, dihapus ${angkaID(hapus, 0)} baris.\nGagal: 0`,
+                  `File ${file} sudah terunduh.\nDicadangkan ${angkaID(hasil.baris, 0)} baris, dihapus ${angkaID(hapus, 0)} baris.\nGagal: 0\nAngka penyimpanan turun setelah dirapikan otomatis malam ini (02.00 WIB).`,
                   () => { loadPenyimpanan(); loadArsipInfo(); });
               },
               onFailure: info => {
