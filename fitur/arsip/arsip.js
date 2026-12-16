@@ -289,5 +289,5 @@
           if (arsipTo) arsipTo.value = todayStr;
           [arsipFrom, arsipTo].forEach(el => { if (el) el.addEventListener('change', () => { arsipFilterTouched = true; }); });
         },
-        tampil() { loadPenyimpanan(); loadArsipInfo(); }
+        tampil() { loadPenyimpanan(); loadTelegram(); loadArsipInfo(); }
       });
