@@ -959,7 +959,14 @@
     .hapus-wrap input:placeholder-shown + .hapus-x { display: none; }
 </style>
 
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#A04858">
+  <link rel="icon" type="image/png" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="ikon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Vijaya">
   <script src="js/jembatan.js?v=1"></script>
+  <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head>
 <body data-runtime-mode="production">
 
