@@ -1,0 +1,122 @@
+        <!-- ================= SECTION: PINDAH BARANG ================= -->
+        <section id="sec-pindah-barang">
+          <!-- Staff Input Form -->
+          <div id="pb-staff-container" class="card" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">INPUT MUTASI PINDAH BARANG</div>
+            </div>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:18px;">
+              <div>
+                <label style="font-weight:700; font-size:13px; color:var(--text-muted); display:block; margin-bottom:6px;">CABANG ASAL</label>
+                <input type="text" id="pb-asal" class="input-control" readonly>
+              </div>
+              <div>
+                <label style="font-weight:700; font-size:13px; color:var(--text-muted); display:block; margin-bottom:6px;">CABANG TUJUAN</label>
+                <select id="pb-tujuan" class="select-control"></select>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px; font-weight:800; font-size:13.5px; color:var(--text-muted);">DAFTAR ITEM BARANG:</div>
+            
+            <div class="items-scroll-box" id="pb-items-scroll-box">
+              <div id="pb-items-list"></div>
+              <div style="margin-top:10px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="addPbRow()">+ TAMBAH BARANG</button>
+              </div>
+            </div>
+
+            <div style="margin-top:20px; padding-top:16px; border-top:1.5px solid var(--border-color); display:flex; justify-content:space-between; align-items:flex-end;">
+              <div style="width:300px;">
+                <label style="font-weight:700; font-size:13px; color:var(--text-muted); display:block; margin-bottom:6px;">PIC PENGIRIM</label>
+                <span class="hapus-wrap"><input type="text" id="pb-pic" class="input-control uppercase" placeholder="Nama penanggung jawab"><button type="button" class="hapus-x" tabindex="-1" aria-label="Hapus isian"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+              </div>
+              <button class="btn btn-primary" onclick="openPbConfirmModal()">SUBMIT PINDAH BARANG</button>
+            </div>
+          </div>
+
+          <div id="pb-admin-container" style="display:none;">
+            <div class="queue-info-banner">
+              <span>📋 ANTREAN PEKERJAAN PINDAH BARANG (STATUS: PENDING)</span>
+              <span id="pb-queue-count" style="background:#2563eb; color:#fff; padding:2px 10px; border-radius:20px; font-size:12px;">0 ANTREAN</span>
+            </div>
+            <div class="filter-bar">
+              <div class="filter-group">
+                <span class="filter-label">ASAL:</span>
+                <select id="pb-filter-asal" class="select-control" style="width:130px; height:38px;" onchange="renderPbCards()"></select>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label">TUJUAN:</span>
+                <select id="pb-filter-tujuan" class="select-control" style="width:130px; height:38px;" onchange="renderPbCards()"></select>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="resetPbFilter()">RESET</button>
+              <button class="btn btn-primary btn-sm" onclick="refreshData()">↻ CEK DATA TERBARU</button>
+            </div>
+            <div id="pb-cards-wrapper" class="cards-grid"></div>
+          </div>
+        </section>
+<!-- ===== JENDELA (dipasang di bawah halaman, urutan tetap) ===== -->
+  <!-- Modal Pindah Barang Confirm -->
+  <div id="modal-pb-confirm" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header"><div class="modal-title">KONFIRMASI PINDAH BARANG</div></div>
+      <div class="modal-body">
+        <p style="margin-bottom:12px; font-weight:700; color:#b45309;">Periksa cabang tujuan dan seluruh item sebelum submit:</p>
+        <div id="pb-confirm-summary" style="background:#f8fafc; padding:12px; border-radius:var(--radius-md); font-size:13.5px; border:1px solid #cbd5e1;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-pb-confirm')">❌ BATAL</button>
+        <button class="btn btn-primary" id="btn-pb-confirm-submit" onclick="submitPbAction()">✓ SUBMIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Selesaikan POS PB -->
+  <div id="modal-pos-pb" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header"><div class="modal-title">KONFIRMASI SELESAI POS</div></div>
+      <div class="modal-body">
+        <p style="font-size:14.5px;">Selesaikan status POS transaksi <strong id="pos-pb-txid" style="color:var(--primary);"></strong>?</p>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Setelah diselesaikan, transaksi akan dipindahkan dari antrean aktif ke Histori.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-pos-pb')">❌ BATAL</button>
+        <button class="btn btn-success" id="btn-pos-pb-confirm" onclick="confirmPosPbAction()">✓ YA, SELESAIKAN POS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pelaporan Masalah Item (Staff Cabang Tujuan) -->
+  <div id="modal-report-issue" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">LAPORKAN MASALAH ITEM</div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-report-issue')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-weight:800; font-size:15px; margin-bottom:14px;" id="issue-item-name">NAMA BARANG</div>
+        
+        <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:8px;">PILIH KENDALA:</label>
+        <div class="condition-grid">
+          <button type="button" class="cond-btn" id="cond-btn-kurang" onclick="selectIssueType('JUMLAH KURANG')">⚠ JUMLAH KURANG</button>
+          <button type="button" class="cond-btn" id="cond-btn-rusak" onclick="selectIssueType('RUSAK')">✕ RUSAK</button>
+          <button type="button" class="cond-btn" id="cond-btn-belum" onclick="selectIssueType('BELUM DITERIMA')">○ BELUM DITERIMA</button>
+        </div>
+
+        <input type="hidden" id="issue-selected-type" value="">
+
+        <div id="issue-field-qty" style="margin-bottom:14px; display:none;">
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;" id="issue-qty-label">QUANTITY TERKAIT</label>
+          <input type="number" id="issue-qty-val" class="input-control" min="0">
+        </div>
+        <div id="issue-field-catatan" style="margin-bottom:14px; display:none;">
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">CATATAN (WAJIB DIISI)</label>
+          <input type="text" id="issue-notes" class="input-control uppercase" placeholder="Keterangan kendala fisik barang">
+        </div>
+      </div>
+      <div class="modal-footer" id="issue-modal-footer" style="display:none;">
+        <button class="btn btn-outline" onclick="closeModal('modal-report-issue')">BATAL</button>
+        <button class="btn btn-primary" onclick="confirmIssueModal()">TETAPKAN KENDALA</button>
+      </div>
+    </div>
+  </div>

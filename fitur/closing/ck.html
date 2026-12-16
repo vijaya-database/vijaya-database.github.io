@@ -1,0 +1,79 @@
+        <!-- ================= SECTION: CLOSING KASIR ================= -->
+        <section id="sec-closing" style="display:none;">
+          <div id="ck-staff-container" class="card" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">CLOSING KASIR HARIAN CABANG</div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:18px;">
+              <div>
+                <label style="font-weight:700; font-size:13px; color:var(--text-muted); display:block; margin-bottom:6px;">CABANG</label>
+                <input type="text" id="ck-cabang" class="input-control" readonly>
+              </div>
+              <div>
+                <label style="font-weight:700; font-size:13px; color:var(--text-muted); display:block; margin-bottom:6px;">NAMA COUNTER / STAFF PENGHITUNG</label>
+                <span class="hapus-wrap"><input type="text" id="ck-staff-nama" class="input-control uppercase" placeholder="Nama lengkap counter / kasir"><button type="button" class="hapus-x" tabindex="-1" aria-label="Hapus isian"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+              </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <label style="font-weight:700; font-size:13px; color:var(--text-muted); display:block; margin-bottom:6px;">CASH SESUAI POS</label>
+              <input type="text" id="ck-cash-pos" class="input-control" placeholder="Rp 0" oninput="formatRupiahInput(this); calculateClosingTotal();">
+            </div>
+
+            <div class="card-header" style="padding-bottom:10px; margin-bottom:14px;">
+              <div style="font-weight:800; font-size:14px;">PENGELUARAN HARI INI</div>
+            </div>
+
+            <div id="ck-expense-list"></div>
+
+            <div style="margin-top:10px; margin-bottom:16px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="addExpenseRow()">+ TAMBAH PENGELUARAN</button>
+            </div>
+
+            <div style="background:#f8fafc; border:1.5px solid var(--border-color); border-radius:var(--radius-md); padding:16px; margin-top:18px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-weight:700; font-size:14px;">
+                <span>Total Pengeluaran:</span>
+                <span id="ck-total-pengeluaran-lbl">Rp 0</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; color:var(--accent-green-dark); border-top:1.5px solid #cbd5e1; padding-top:8px;">
+                <span>SISA CASH BERSIH (SETORAN):</span>
+                <span id="ck-total-setoran-lbl">Rp 0</span>
+              </div>
+            </div>
+
+            <div style="margin-top:22px; text-align:right;">
+              <button class="btn btn-primary" onclick="openClosingConfirmModal()">SUBMIT CLOSING</button>
+            </div>
+          </div>
+
+          <div id="ck-admin-container" style="display:none;">
+            <div class="filter-bar">
+              <div class="filter-group">
+                <span class="filter-label">TANGGAL:</span>
+                <input type="date" id="ck-filter-date" class="input-control" style="width:150px; height:38px;" onchange="renderCkCards()">
+              </div>
+              <div class="filter-group">
+                <span class="filter-label">CABANG:</span>
+                <select id="ck-filter-cabang" class="select-control" style="width:130px; height:38px;" onchange="renderCkCards()"></select>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="resetCkFilter()">RESET</button>
+              <button class="btn btn-primary btn-sm" onclick="refreshData()">↻ CEK DATA TERBARU</button>
+            </div>
+            <div id="ck-cards-wrapper" class="cards-grid"></div>
+          </div>
+        </section>
+<!-- ===== JENDELA (dipasang di bawah halaman, urutan tetap) ===== -->
+  <!-- Modal Closing Confirm -->
+  <div id="modal-ck-confirm" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header"><div class="modal-title">KONFIRMASI CLOSING KASIR</div></div>
+      <div class="modal-body">
+        <div id="ck-confirm-summary" style="font-size:14px; line-height:1.7;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-ck-confirm')">❌ BATAL</button>
+        <button class="btn btn-primary" id="btn-ck-confirm-submit" onclick="submitCkAction()">✓ SUBMIT</button>
+      </div>
+    </div>
+  </div>

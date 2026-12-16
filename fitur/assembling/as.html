@@ -1,0 +1,73 @@
+        <!-- ================= SECTION: ASSEMBLING ================= -->
+        <section id="sec-assembling" style="display:none;">
+          <!-- Staff Input Form -->
+          <div id="as-staff-container" class="card" style="display:none;">
+            <div class="card-header">
+              <div class="card-title">INPUT ASSEMBLING (PEMECAHAN KE UNIT PCS)</div>
+            </div>
+
+            <div style="margin-bottom:10px; font-weight:800; font-size:13.5px; color:var(--text-muted);">DAFTAR PEKERJAAN ASSEMBLING:</div>
+            
+            <div class="items-scroll-box" id="as-items-scroll-box">
+              <div id="as-items-list"></div>
+              <div style="margin-top:10px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="addAsRow()">+ TAMBAH BARANG</button>
+              </div>
+            </div>
+
+            <div style="margin-top:20px; padding-top:16px; border-top:1.5px solid var(--border-color); display:flex; justify-content:space-between; align-items:flex-end;">
+              <div style="width:300px;">
+                <label style="font-weight:700; font-size:13px; color:var(--text-muted); display:block; margin-bottom:6px;">PIC PENANGGUNG JAWAB</label>
+                <span class="hapus-wrap"><input type="text" id="as-pic" class="input-control uppercase" placeholder="Nama PIC Assembling"><button type="button" class="hapus-x" tabindex="-1" aria-label="Hapus isian"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+              </div>
+              <button class="btn btn-primary" onclick="openAsConfirmModal()">SUBMIT ASSEMBLING</button>
+            </div>
+          </div>
+
+          <!-- Admin Work Queue: Pending Assembling items -->
+          <div id="as-admin-container" style="display:none;">
+            <div class="queue-info-banner">
+              <span>⚙ ANTREAN PEKERJAAN ASSEMBLING (STATUS: PENDING)</span>
+              <span id="as-queue-count" style="background:#2563eb; color:#fff; padding:2px 10px; border-radius:20px; font-size:12px;">0 ANTREAN</span>
+            </div>
+            <div class="filter-bar">
+              <div class="filter-group">
+                <span class="filter-label">CABANG:</span>
+                <select id="as-filter-cabang" class="select-control" style="width:130px; height:38px;" onchange="renderAsCards()"></select>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="resetAsFilter()">RESET</button>
+              <button class="btn btn-primary btn-sm" onclick="refreshData()">↻ CEK DATA TERBARU</button>
+            </div>
+            <div id="as-cards-wrapper" class="cards-grid"></div>
+          </div>
+        </section>
+<!-- ===== JENDELA (dipasang di bawah halaman, urutan tetap) ===== -->
+  <!-- Modal Assembling Confirm -->
+  <div id="modal-as-confirm" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header"><div class="modal-title">KONFIRMASI INPUT ASSEMBLING</div></div>
+      <div class="modal-body">
+        <p style="margin-bottom:12px; font-weight:700;">Pastikan data pemecahan ke unit PCS sudah benar:</p>
+        <div id="as-confirm-summary" style="background:#f8fafc; padding:12px; border-radius:var(--radius-md); font-size:13.5px; border:1px solid #cbd5e1;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-as-confirm')">❌ BATAL</button>
+        <button class="btn btn-primary" id="btn-as-confirm-submit" onclick="submitAsAction()">✓ SUBMIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Selesaikan POS Assembling -->
+  <div id="modal-pos-as" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header"><div class="modal-title">KONFIRMASI SELESAIKAN POS ASSEMBLING</div></div>
+      <div class="modal-body">
+        <p style="font-size:14.5px;">Semua item telah diperiksa. Ubah status transaksi <strong id="pos-as-txid" style="color:var(--primary);"></strong> menjadi Status : POS DONE?</p>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Tindakan ini akan memindahkan transaksi dari antrean pekerjaan aktif ke arsip Histori.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-pos-as')">❌ BATAL</button>
+        <button class="btn btn-success" id="btn-pos-as-confirm" onclick="confirmPosAsAction()">✓ YA, SELESAIKAN POS</button>
+      </div>
+    </div>
+  </div>

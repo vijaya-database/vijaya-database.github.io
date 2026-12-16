@@ -1,0 +1,91 @@
+        <!-- ================= SECTION: MANAJEMEN AKUN ================= -->
+        <section id="sec-accounts" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">DAFTAR AKUN OPERASIONAL</div>
+              <button class="btn btn-primary btn-sm" onclick="openUserModal(false)">+ TAMBAH AKUN</button>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <input type="text" id="acc-search" class="input-control" placeholder="Cari nama atau username..." oninput="renderAccountList()">
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:13.5px; text-align:left;">
+                <thead>
+                  <tr style="border-bottom:2px solid var(--border-color); color:var(--text-muted); font-size:12.5px; font-weight:800;">
+                    <th style="padding:10px;">NAMA</th>
+                    <th style="padding:10px;">USERNAME</th>
+                    <th style="padding:10px;">ROLE</th>
+                    <th style="padding:10px;">CABANG</th>
+                    <th style="padding:10px;">STATUS</th>
+                    <th style="padding:10px; text-align:right;">AKSI</th>
+                  </tr>
+                </thead>
+                <tbody id="user-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+<!-- ===== JENDELA (dipasang di bawah halaman, urutan tetap) ===== -->
+  <!-- Modal User Management -->
+  <div id="modal-user" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header"><div class="modal-title" id="user-modal-title">TAMBAH AKUN BARU</div></div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+        <div>
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">NAMA LENGKAP</label>
+          <input type="text" id="u-modal-nama" class="input-control uppercase">
+        </div>
+        <div>
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">USERNAME</label>
+          <input type="text" id="u-modal-username" class="input-control">
+        </div>
+        <div>
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">PASSWORD (KOSONGKAN JIKA TIDAK DIUBAH)</label>
+          <input type="password" id="u-modal-pass" class="input-control">
+        </div>
+        <div>
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">ROLE</label>
+          <select id="u-modal-role" class="select-control" onchange="toggleCabangInput()">
+            <option value="STAFF">STAFF</option>
+            <option value="ADMIN / OWNER">ADMIN / OWNER</option>
+          </select>
+        </div>
+        <div id="u-modal-cabang-group">
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">CABANG</label>
+          <select id="u-modal-cabang" class="select-control"></select>
+        </div>
+        <div>
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">STATUS AKUN</label>
+          <select id="u-modal-status" class="select-control">
+            <option value="AKTIF">AKTIF</option>
+            <option value="NONAKTIF">NONAKTIF</option>
+          </select>
+        </div>
+        <div id="u-modal-pin-group" style="display:none;">
+          <label style="font-size:13px; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">PIN 4 DIGIT</label>
+          <input type="password" id="u-modal-pin" class="input-control" maxlength="4">
+        </div>
+        <div id="u-modal-pattern-group" style="display:none; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; background: #f8fafc;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label style="font-size:13px; font-weight:800; color:var(--text-muted);">PATTERN LOCK (POLA 3×3)</label>
+            <span id="pattern-status-badge" class="badge badge-neutral" style="font-size:11px;">TIDAK ADA</span>
+          </div>
+          <p id="pattern-instruction" style="font-size:12px; color:#64748b; font-weight:700; margin-bottom:10px;">Hubungkan minimal 4 titik untuk membuat pola</p>
+          
+          <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <canvas id="pattern-setup-canvas" width="220" height="220" style="background:#0f172a; border-radius:14px; touch-action:none; cursor:crosshair;"></canvas>
+            <div style="display:flex; gap:8px; width:100%; justify-content:center;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetPatternSetup()" style="font-size:12px; padding:6px 12px;">Atur Ulang</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearPatternSetup()" style="font-size:12px; padding:6px 12px;">Hapus Pola</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-user')">❌ BATAL</button>
+        <button class="btn btn-primary" id="btn-user-save" onclick="saveUserAction()">✓ SIMPAN</button>
+      </div>
+    </div>
+  </div>

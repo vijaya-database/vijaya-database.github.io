@@ -1,0 +1,25 @@
+        <!-- ================= SECTION: HISTORI (RANGE: DARI & SAMPAI) ================= -->
+        <section id="sec-histori" style="display:none;">
+          <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchHistoriTab('pb')">Pindah Barang</button>
+            <button class="tab-btn" onclick="switchHistoriTab('as')">Assembling</button>
+            <button class="tab-btn" onclick="switchHistoriTab('ck')">Closing Kasir</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group">
+              <span class="filter-label">DARI:</span>
+              <input type="date" id="hist-filter-from" class="input-control" style="width:145px; height:38px;" onchange="onHistoriDateRangeChange()">
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">SAMPAI:</span>
+              <input type="date" id="hist-filter-to" class="input-control" style="width:145px; height:38px;" onchange="onHistoriDateRangeChange()">
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="resetHistoriFilter()">RESET</button>
+            <button class="btn btn-primary btn-sm" onclick="refreshData()">↻ CEK STATUS</button>
+          </div>
+
+          <div id="histori-cards-wrapper" class="cards-grid"></div>
+        </section>
+<!-- ===== JENDELA (dipasang di bawah halaman, urutan tetap) ===== -->
+
