@@ -1,0 +1,24 @@
+/* VIJAYA DATABASE · gaya menu Pindah Barang: tombol kondisi barang (dipecah dari inti.css, urutan baris lama dipertahankan) */
+    .condition-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cond-btn {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .cond-btn:hover { border-color: #94a3b8; background: #FBF6F1; }
+    .cond-btn.selected { border-color: var(--accent-red); background: #fef2f2; color: var(--accent-red); }

@@ -1,15 +1,16 @@
 /* VIJAYA DATABASE · INTI: daftar menu & pemuat menu (baru, Tahap 3b)
    Menu (HTML + kode) diambil saat dibuka pertama kali, lalu disimpan. Menu tidak saling panggil langsung: lewat sini.
+   Gaya khusus menu (css) ikut dimuat, dan menu baru tampil setelah gayanya siap (tidak ada tampilan polos sesaat).
    Tambah menu baru = 1 baris di DAFTAR_MENU + folder fitur/ + tombol nav & tempat (template) di index.html. */
 'use strict';
 
       const DAFTAR_MENU = {
-        // perlu: menu lain yang wajib termuat dulu (Rincian dipakai PB, Assembling, Histori)
-        'rincian':       { html: 'fitur/rincian/rincian.html', js: ['fitur/rincian/rincian.js', 'fitur/rincian/rincian_detail.js'] },
-        'pindah-barang': { html: 'fitur/pindahbarang/pb.html', js: ['fitur/pindahbarang/pb.js', 'fitur/pindahbarang/antrean.js', 'fitur/pindahbarang/cekfisik.js'], perlu: ['rincian'] },
-        'assembling':    { html: 'fitur/assembling/as.html', js: ['fitur/assembling/as.js'], perlu: ['rincian'] },
+        // perlu: menu lain yang wajib termuat dulu (Rincian dipakai PB, Assembling, Histori). css: gaya khusus menu (Closing, Akun, Arsip cukup gaya bersama)
+        'rincian':       { html: 'fitur/rincian/rincian.html', css: 'fitur/rincian/rincian.css', js: ['fitur/rincian/rincian.js', 'fitur/rincian/rincian_detail.js'] },
+        'pindah-barang': { html: 'fitur/pindahbarang/pb.html', css: 'fitur/pindahbarang/pb.css', js: ['fitur/pindahbarang/pb.js', 'fitur/pindahbarang/antrean.js', 'fitur/pindahbarang/cekfisik.js'], perlu: ['rincian'] },
+        'assembling':    { html: 'fitur/assembling/as.html', css: 'fitur/assembling/as.css', js: ['fitur/assembling/as.js'], perlu: ['rincian'] },
         'closing':       { html: 'fitur/closing/ck.html', js: ['fitur/closing/ck.js'] },
-        'histori':       { html: 'fitur/histori/histori.html', js: ['fitur/histori/histori.js'], perlu: ['rincian'] },
+        'histori':       { html: 'fitur/histori/histori.html', css: 'fitur/histori/histori.css', js: ['fitur/histori/histori.js'], perlu: ['rincian'] },
         'accounts':      { html: 'fitur/akun/akun.html', js: ['fitur/akun/akun.js'] },
         'arsip':         { html: 'fitur/arsip/arsip.html', js: ['fitur/arsip/arsip.js', 'fitur/arsip/arsip_jalan.js'] }
       };
@@ -28,6 +29,18 @@
           s.onload = () => { skripTermuat[src] = true; ok(); };
           s.onerror = () => { s.remove(); gagal(new Error(src)); };
           document.body.appendChild(s);
+        });
+      }
+
+      // Gaya menu: dipasang di <head> setelah gaya bersama; janji selesai saat gayanya sudah terbaca
+      function menuMuatGaya(href) {
+        if (!href || skripTermuat[href]) return Promise.resolve(); // jangan dua kali (mis. coba lagi setelah gagal)
+        return new Promise((ok, gagal) => {
+          const l = document.createElement('link');
+          l.rel = 'stylesheet'; l.href = href;
+          l.onload = () => { skripTermuat[href] = true; ok(); };
+          l.onerror = () => { l.remove(); gagal(new Error(href)); };
+          document.head.appendChild(l);
         });
       }
 
@@ -54,9 +67,11 @@
         if (!m) return Promise.reject(new Error('menu tidak dikenal: ' + nama));
         const v = '?v=' + CONFIG.VERSI;
         const janji = Promise.all((m.perlu || []).map(muatMenu))
-          .then(() => fetch(m.html + v))
-          .then(r => { if (!r.ok) throw new Error(m.html + ' ' + r.status); return r.text(); })
-          .then(teks => {
+          .then(() => Promise.all([
+            fetch(m.html + v).then(r => { if (!r.ok) throw new Error(m.html + ' ' + r.status); return r.text(); }),
+            menuMuatGaya(m.css && m.css + v)
+          ]))
+          .then(([teks]) => {
             menuPasangHtml(nama, teks);
             return m.js.reduce((q, f) => q.then(() => menuMuatSkrip(f + v)), Promise.resolve());
           })

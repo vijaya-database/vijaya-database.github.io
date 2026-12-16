@@ -1,0 +1,20 @@
+/* VIJAYA DATABASE · bayangan loading saat menu dibuka pertama kali (hanya kelas .sk-*) (dipecah dari inti.css, urutan baris lama dipertahankan) */
+    /* ===== Bayangan loading saat menu dibuka pertama kali (Tahap 3b; hanya kelas .sk-*, tidak mengubah gaya lama) ===== */
+    .sk-baris { height: 14px; border-radius: var(--radius-sm); margin: 0 0 14px; background: linear-gradient(90deg, #F3E8E2 25%, #FBF5F1 50%, #F3E8E2 75%); background-size: 200% 100%; animation: skKilau 1.2s linear infinite; }
+    .card-header .sk-judul { height: 18px; width: 60%; margin: 0; }
+    .sk-isian { height: 44px; }
+    .sk-dua { display: flex; gap: 12px; }
+    .sk-dua > .sk-baris { flex: 1; }
+    .sk-pendek { width: 40%; }
+    .sk-filter { height: 40px; width: 180px; display: inline-block; vertical-align: top; margin: 0 12px 0 0; }
+    .sk-filter ~ .sk-tombol.sk-kiri { display: inline-block; vertical-align: top; height: 40px; }
+    @media (max-width: 900px) and (orientation: portrait), (max-width: 768px) {
+      .sk-filter { display: block; width: 65%; margin: 0 0 14px; }
+      .sk-filter ~ .sk-tombol.sk-kiri { display: block; }
+    }
+    .sk-tombol { height: 44px; width: 140px; border-radius: var(--radius-md); margin-left: auto; margin-bottom: 0; }
+    .sk-tombol.sk-kiri { margin-left: 0; }
+    .sk-luar { height: 56px; border-radius: var(--radius-md); margin-bottom: 16px; }
+    .card > .sk-baris:last-child, .card > .sk-dua:last-child > .sk-baris { margin-bottom: 0; }
+    @keyframes skKilau { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .sk-baris { animation: none; } }

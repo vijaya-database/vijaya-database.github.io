@@ -1,0 +1,200 @@
+/* VIJAYA DATABASE · kerangka: menu samping, header, area isi, menu bawah HP (dipecah dari inti.css, urutan baris lama dipertahankan) */
+    #main-layout {
+      display: none;
+      height: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      overscroll-behavior: none;
+    }
+
+    .app-sidebar {
+      width: 250px;
+      background: var(--bg-sidebar);
+      color: var(--text-main);
+      border-right: 1px solid #E8D5CD;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .sidebar-brand {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      border-bottom: 1px solid #E8D5CD;
+    }
+    .sidebar-brand-img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; color: #7A3D3B; }
+    .sb-logo { display: flex; align-items: center; gap: 8px; user-select: none; }
+    .sb-logo-paw { width: 34px; height: 34px; color: #A8626A; flex: none; }
+    .sb-logo-name { font-family: 'Chewy', 'Plus Jakarta Sans', sans-serif; font-size: 28px; line-height: 1; color: #7A3D3B; }
+    .sb-logo-sub { margin-top: 8px; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 11px; line-height: 1; letter-spacing: 0.14em; color: #7A3D3B; }
+
+    .nav-list {
+      list-style: none;
+      padding: 12px 10px;
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      margin-bottom: 4px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #6B4A44;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover { background: var(--sidebar-hover); color: #5B2F2C; }
+    .nav-item.active { background: var(--sidebar-active); color: #5B2F2C; }
+    .nav-icon { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex: none; }
+    .nav-icon > svg { width: 22px; height: 22px; display: block; }
+
+    .sidebar-user {
+      padding: 14px 16px;
+      border-top: 1px solid #E8D5CD;
+      background: #FBF6EF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .user-info-name { font-size: 13.5px; font-weight: 800; color: #5B2F2C; }
+    .user-info-meta { font-size: 11.5px; color: #8A6E68; font-weight: 600; }
+    .logout-btn-icon {
+      background: rgba(220, 38, 38, 0.16);
+      border: 1.5px solid rgba(239, 68, 68, 0.35);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      color: #ef4444;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+      padding: 0;
+    }
+    .logout-btn-icon svg { display: block; pointer-events: none; }
+    .logout-btn-icon:hover {
+      background: #fee2e2;
+      color: var(--accent-red);
+      border-color: #fca5a5;
+    }
+
+    .app-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #FBF6F1;
+      height: 100%;
+      min-height: 0;
+    }
+    .app-header {
+      height: 64px;
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .header-logo-img { width: 32px; height: 32px; object-fit: contain; }
+    .header-page-title { font-size: 16.5px; font-weight: 800; color: var(--text-main); }
+    
+    .workspace-content {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 22px;
+      position: relative;
+      min-height: 0;
+    }
+    @media (max-width: 900px) and (orientation: portrait), (max-width: 768px) {
+      .app-sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: calc(64px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        flex-direction: row;
+        z-index: 50;
+        border-top: 1.5px solid #E8D5CD;
+        box-shadow: 0 -4px 16px rgba(90, 50, 40, 0.12);
+        background: var(--bg-sidebar);
+      }
+      .sidebar-brand, .sidebar-user { display: none; }
+      .nav-list {
+        display: flex;
+        padding: 4px 6px;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        overflow-y: hidden;
+      }
+      .nav-item {
+        flex-direction: column;
+        gap: 2px;
+        padding: 4px;
+        font-size: 11px;
+        margin: 0;
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+      }
+      .mobile-logout-nav {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #ef4444 !important;
+        cursor: pointer;
+      }
+      .mobile-logout-btn {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        width: 44px;
+        height: 38px;
+        border-radius: 9px;
+        color: #ef4444;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        font-weight: 800;
+      }
+      .mobile-logout-btn svg { display: block; pointer-events: none; }
+      .app-main {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        height: 100%;
+      }
+      .app-header { padding: 0 16px; height: 58px; }
+      .workspace-content {
+        padding: 16px;
+        overscroll-behavior-y: contain;
+      }
+    }

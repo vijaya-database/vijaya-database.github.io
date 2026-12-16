@@ -1,0 +1,92 @@
+/* VIJAYA DATABASE · gaya menu Histori: tab, kartu besar closing, lencana arsip (dipecah dari inti.css, urutan baris lama dipertahankan) */
+    .badge-arsip {
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+    .admin-ck-large-card {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: all 0.2s ease;
+    }
+    .admin-ck-large-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: #94a3b8;
+    }
+    .ck-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .ck-metric-box {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .ck-metric-box.pos { background: #FBF6F1; border: 1.5px solid var(--border-color); }
+    .ck-metric-box.exp { background: #fef2f2; border: 1.5px solid #fecaca; }
+    .ck-metric-box.net {
+      background: #ecfdf5;
+      border: 2px solid #a7f3d0;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+    }
+    .ck-metric-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .ck-metric-val {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .ck-metric-val.highlight {
+      font-size: 27px;
+      font-weight: 900;
+      color: #047857;
+    }
+    .tab-nav {
+      display: flex;
+      gap: 6px;
+      background: #EADDD3;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active { background: #fff; color: var(--text-main); box-shadow: var(--shadow-sm); }
+    @media (max-width: 900px) and (orientation: portrait), (max-width: 768px) {
+      .ck-metrics-grid { grid-template-columns: 1fr; }
+      .admin-ck-large-card { padding: 18px 16px; }
+    }

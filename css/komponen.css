@@ -1,0 +1,299 @@
+/* VIJAYA DATABASE · komponen bersama: tombol, isian, lencana, kartu, filter, kartu transaksi, baris barang, jendela, tombol silang (dipecah dari inti.css, urutan baris lama dipertahankan) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: all 0.2s ease;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--accent-green); color: #fff; }
+    .btn-success:hover { background: var(--accent-green-dark); }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border-color); color: var(--text-main); font-weight: 700; }
+    .btn-outline:hover { background: #FBF6F1; border-color: #94a3b8; }
+    .btn-danger { background: #fee2e2; color: var(--accent-red); border: 1.5px solid #fca5a5; }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-danger-solid { background: var(--accent-red); color: #ffffff; border: 1.5px solid var(--accent-red); }
+    .btn-danger-solid:hover { background: #b91c1c; border-color: #b91c1c; }
+    .btn-sm { padding: 7px 14px; font-size: 13px; border-radius: var(--radius-sm); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .input-control, .select-control {
+      width: 100%;
+      height: 44px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-control:focus, .select-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(168, 98, 106, 0.18);
+    }
+    .input-control:read-only { background: #FBF6F1; color: #475569; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .badge-pending { 
+      background: #fef3c7; 
+      color: #b45309; 
+    }
+    .badge-pending .badge-dot { 
+      background: #d97706; 
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+    }
+    .badge-done { 
+      background: #d1fae5; 
+      color: #047857; 
+    }
+    .badge-done .badge-dot { 
+      background: #10b981; 
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+    .badge-rejected {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .badge-rejected .badge-dot {
+      background: #ef4444;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+    }
+    .badge-neutral { 
+      background: #EADDD3; 
+      color: #334155; 
+    }
+    .badge-neutral .badge-dot { 
+      background: #64748b; 
+    }
+    .badge-danger { 
+      background: #fee2e2; 
+      color: #b91c1c; 
+    }
+    .badge-danger .badge-dot { 
+      background: #ef4444; 
+    }
+    .badge-pending-since {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .card-title { font-size: 16px; font-weight: 800; color: var(--text-main); }
+
+    .queue-info-banner {
+      background: #F7EAE4;
+      border: 1px solid #E8CFC6;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #7A3D3B;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+    }
+    .filter-group { display: flex; align-items: center; gap: 8px; }
+    .filter-label { font-size: 12.5px; font-weight: 800; color: var(--text-muted); }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .tx-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tx-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #94a3b8; }
+    .tx-card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .tx-id { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .tx-time { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 1px; }
+    .tx-route { font-size: 14.5px; color: var(--text-main); }
+    .tx-route strong { font-weight: 800; }
+    .tx-items-box {
+      background: #FBF6F1;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      border: 1px solid #EADDD3;
+      line-height: 1.5;
+    }
+    .items-scroll-box {
+      max-height: 380px;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px;
+      position: relative;
+      border-radius: var(--radius-sm);
+      scroll-behavior: smooth;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: 1fr 100px 110px 42px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      background: #FBF6F1;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+    }
+    .icon-btn-delete {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: #fee2e2;
+      color: var(--accent-red);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .icon-btn-delete:hover { background: #fca5a5; }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overscroll-behavior: contain;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: popIn 0.2s ease-out;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1.5px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; color: var(--text-main); }
+    .modal-body {
+      padding: 20px;
+      max-height: 70vh;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      font-size: 14px;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      background: #FBF6F1;
+      border-top: 1.5px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+    .spinner-ring {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #EADDD3;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 18px;
+    }
+    /* Tombol silang (hapus isian) di kolom nama: muncul hanya bila kolom terisi */
+    .hapus-wrap { position: relative; display: block; width: 100%; min-width: 0; }
+    .hapus-wrap .input-control { padding-right: 40px; }
+    .hapus-x, .hapus-x:hover, .hapus-x:focus, .hapus-x:focus-visible, .hapus-x:active { outline: none; box-shadow: none; border: none; background: transparent; }
+    .hapus-x { position: absolute; right: 2px; top: 0; bottom: 0; width: 38px; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #A8938C; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .hapus-x:hover { color: var(--text-muted); }
+    .hapus-x:active { color: var(--accent-red); }
+    .hapus-wrap input:placeholder-shown + .hapus-x { display: none; }
+    @media (max-width: 900px) and (orientation: portrait), (max-width: 768px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .item-row { grid-template-columns: 1fr; }
+    }
+
+    /* HP & tablet: huruf kolom isian minimal 16px supaya iPhone tidak zoom sendiri saat kolom diketuk.
+       Laptop/PC tetap seperti biasa. Hanya ukuran huruf yang berubah. */
+    @media (max-width: 900px) and (orientation: portrait), (max-width: 768px), (hover: none) and (pointer: coarse) {
+      input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=file]):not([type=color]),
+      select, textarea, .input-control, .select-control { font-size: 16px; }
+    }
