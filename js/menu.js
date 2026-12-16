@@ -12,7 +12,7 @@
         'closing':       { html: 'fitur/closing/ck.html', js: ['fitur/closing/ck.js'] },
         'histori':       { html: 'fitur/histori/histori.html', css: 'fitur/histori/histori.css', js: ['fitur/histori/histori.js'], perlu: ['rincian'] },
         'accounts':      { html: 'fitur/akun/akun.html', js: ['fitur/akun/akun.js'] },
-        'arsip':         { html: 'fitur/arsip/arsip.html', js: ['fitur/arsip/arsip.js', 'fitur/arsip/arsip_jalan.js'] }
+        'arsip':         { html: 'fitur/arsip/arsip.html', js: ['fitur/arsip/arsip.js', 'fitur/arsip/arsip_jalan.js', 'fitur/arsip/xlsx_kecil.js', 'fitur/arsip/penyimpanan.js', 'fitur/arsip/bersihkan.js'] }
       };
       const menuKait = {}, menuJanji = {}, menuSelesai = {}, skripTermuat = {};
       let menuAktif = '';
@@ -153,7 +153,7 @@
         'closing': staf => staf ? [['j', 'd', 'i', 'l', 'i', 'b90', 't']] : [['f', 'f', 'tk'], { grid: [['l', 'l', 'l', 'b40', 'l']] }],
         'histori': () => ['luar', ['f', 'f', 'tk'], { grid: [SK_ITEM, SK_ITEM] }],
         'accounts': () => [['j', 'i', 'l', 'l', 'l']],
-        'arsip': () => [['j', 'l', 'b60', 'f', 'f', 'tk']]
+        'arsip': () => [['j', 'b22', 'b12'], ['j', 'l', 'b60', 'f', 'f', 'tk']]
       };
       function menuBayangan(nama) {
         const el = document.getElementById('menu-bayangan');

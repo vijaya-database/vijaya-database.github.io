@@ -1,6 +1,19 @@
 /* VIJAYA DATABASE · Arsip Bulanan: info, cek kelayakan (isi lama v_arsip_kode.html) */
 'use strict';
 
+      // Ikon garis (SVG) untuk teks di menu Arsip — tidak pakai emoticon supaya tampil sama di semua perangkat
+      const IKON_TEKS = {
+        awas: '<svg class="arsip-ikon-teks" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
+        mata: '<svg class="arsip-ikon-teks" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+        kotak: '<svg class="arsip-ikon-teks" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10"/><path d="M10 12.5h4"/></svg>',
+        centang: '<svg class="arsip-ikon-teks" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.6 2.6L16 9.5"/></svg>'
+      };
+      // Tulisan status dari server ("⚠ BELUM ...", "✓ SIAP ...") → ikon garis + tulisan tanpa simbol
+      function statusArsipHTML(teks) {
+        const t = String(teks || ''), siap = /^\s*[\u2713\u2714]/.test(t), awas = /^\s*\u26A0/.test(t);
+        return (siap ? IKON_TEKS.centang : awas ? IKON_TEKS.awas : '') + escapeHTML(t.replace(/^\s*[\u26A0\u2713\u2714]\uFE0F?\s*/, ''));
+      }
+
       let currentArsipEligibility = null;
       let currentArsipPreview = null;
 
@@ -67,7 +80,7 @@
         if (!box) return;
         box.style.display = 'block';
         if (state === 'loading') {
-          box.innerHTML = '<span style="color:var(--text-muted); font-weight:600;">⏳ Memeriksa arsip terakhir...</span>';
+          box.innerHTML = '<span style="color:var(--text-muted); font-weight:600;">Memeriksa arsip terakhir...</span>';
           return;
         }
         if (state === 'gagal' || !arsipInfo) {
@@ -77,7 +90,7 @@
         const i = arsipInfo;
         const lines = [];
         if (!i.arsipDibaca) {
-          lines.push('⚠️ File arsip tidak bisa dibaca saat ini.');
+          lines.push(IKON_TEKS.awas + 'File arsip tidak bisa dibaca saat ini.');
         } else if (i.arsipTerbaru) {
           lines.push('Data terarsip sampai: <strong>' + escapeHTML(formatTanggalIndo(i.arsipTerbaru)) + '</strong>');
         } else {
@@ -93,7 +106,7 @@
         if (i.aktifTertua) {
           lines.push('Data aktif paling awal yang belum diarsip: <strong>' + escapeHTML(formatTanggalIndo(i.aktifTertua)) + '</strong>');
           if (i.arsipTerbaru && i.aktifTertua <= i.arsipTerbaru) {
-            lines.push('⚠️ Masih ada data aktif sejak tanggal itu, lebih awal dari tanggal terarsip terbaru. Itu wajar bila kamu mengarsip tidak berurutan. Bila arsip sebelumnya sempat terhenti, jalankan lagi arsip periode itu agar tuntas.');
+            lines.push(IKON_TEKS.awas + 'Masih ada data aktif sejak tanggal itu, lebih awal dari tanggal terarsip terbaru. Itu wajar bila kamu mengarsip tidak berurutan. Bila arsip sebelumnya sempat terhenti, jalankan lagi arsip periode itu agar tuntas.');
           }
         } else {
           lines.push('Tidak ada data aktif yang menunggu diarsipkan.');
@@ -276,5 +289,5 @@
           if (arsipTo) arsipTo.value = todayStr;
           [arsipFrom, arsipTo].forEach(el => { if (el) el.addEventListener('change', () => { arsipFilterTouched = true; }); });
         },
-        tampil() { loadArsipInfo(); }
+        tampil() { loadPenyimpanan(); loadArsipInfo(); }
       });

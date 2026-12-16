@@ -26,9 +26,13 @@
     apiExecuteArsip: ['api_execute_arsip', ['dari', 'sampai', 'client_user', 'client_action_id']],
     apiFetchArchive: ['api_fetch_archive', ['client_user', 'jenis', 'dari', 'sampai']],
     apiGetUsers: ['api_get_users', ['client_user']],
-    apiSaveUser: ['api_save_user', ['payload', 'client_user']]
+    apiSaveUser: ['api_save_user', ['payload', 'client_user']],
+    apiInfoBersih: ['api_info_bersih', ['client_user']],
+    apiCadanganBulan: ['api_cadangan_bulan', ['client_user', 'bulan']],
+    apiBersihkanBulan: ['api_bersihkan_bulan', ['client_user', 'bulan', 'jumlah_file', 'client_action_id']],
+    apiCatatBersihGagal: ['api_catat_bersih_gagal', ['client_user', 'bulan', 'alasan', 'client_action_id']]
   };
-  var TEKS = { username: 1, password: 1, type: 1, value: 1, id_transaksi: 1, client_action_id: 1, dari: 1, sampai: 1, jenis: 1 };
+  var TEKS = { username: 1, password: 1, type: 1, value: 1, id_transaksi: 1, client_action_id: 1, dari: 1, sampai: 1, jenis: 1, bulan: 1, jumlah_file: 1, alasan: 1 };
 
   function gagal(pesan) { var e = new Error(pesan); e.name = 'ServerError'; return e; }
 

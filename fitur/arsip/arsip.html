@@ -110,14 +110,55 @@
       color: var(--text-main);
       margin-top: 2px;
     }
+    /* Kartu penyimpanan & riwayat pembersihan (khusus Admin) */
+    .arsip-ikon-teks { width: 16px; height: 16px; flex: none; display: inline-block; vertical-align: -3px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .arsip-judul { display: flex; align-items: center; gap: 8px; }
+    .arsip-ikon { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .arsip-simpan-lencana { white-space: nowrap; flex-shrink: 0; margin-left: 10px; display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; }
+    .arsip-simpan-lencana.hijau { background: #d1fae5; color: #047857; }
+    .arsip-simpan-lencana.kuning { background: #fef3c7; color: #b45309; }
+    .arsip-simpan-lencana.merah { background: #dc2626; color: #ffffff; }
+    .arsip-simpan-angka { font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
+    .arsip-simpan-angka strong { font-size: 20px; font-weight: 800; color: var(--text-main); }
+    .arsip-simpan-bar { height: 12px; border-radius: 999px; background: #F3EAE3; overflow: hidden; }
+    .arsip-simpan-isi-bar { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+    .arsip-simpan-isi-bar.hijau { background: var(--accent-green); }
+    .arsip-simpan-isi-bar.kuning { background: #f59e0b; }
+    .arsip-simpan-isi-bar.merah { background: var(--accent-red); }
+    .arsip-simpan-ket { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-top: 10px; }
+    .arsip-simpan-saran { margin-top: 14px; border: 1.5px solid #fcd34d; background: #fffbeb; border-radius: var(--radius-md); padding: 12px 14px; display: flex; gap: 10px; color: #92400e; font-size: 13px; font-weight: 600; line-height: 1.5; }
+    .arsip-simpan-saran > svg { flex: none; color: #d97706; margin-top: 2px; }
+    .arsip-simpan-btn { width: 100%; height: 44px; margin-top: 12px; }
+    .arsip-simpan-btn > svg { flex: none; }
+    .arsip-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .arsip-tbl td, .arsip-tbl th { padding: 8px 4px; border-bottom: 1px solid #EADDD3; text-align: left; }
+    .arsip-tbl th { color: var(--text-muted); font-size: 12.5px; }
+    .arsip-tbl td:last-child, .arsip-tbl th:last-child { text-align: right; }
+    .arsip-rw { border-bottom: 1px solid #EADDD3; padding: 10px 0; font-size: 13px; line-height: 1.5; }
+    .arsip-rw:last-child { border-bottom: none; padding-bottom: 0; }
+    .arsip-rw:first-child { padding-top: 0; }
+    .arsip-rw-ok { color: #047857; font-weight: 800; }
+    .arsip-rw-gagal { color: #b91c1c; font-weight: 800; }
+    .arsip-rw-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; }
 </style>
 
         <!-- ================= SECTION: ARSIP BULANAN (ADMIN / OWNER) ================= -->
         <section id="sec-arsip" style="display:none;">
+          <div class="card" id="arsip-simpan" style="display:none;">
+            <div class="card-header">
+              <div class="card-title arsip-judul"><svg class="arsip-ikon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>PENYIMPANAN</div>
+              <span id="arsip-simpan-lencana" class="arsip-simpan-lencana" style="display:none;"></span>
+            </div>
+            <div id="arsip-simpan-isi"></div>
+          </div>
+          <div class="card" id="arsip-riwayat-bersih" style="display:none;">
+            <div class="card-header"><div class="card-title arsip-judul"><svg class="arsip-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>RIWAYAT PEMBERSIHAN</div></div>
+            <div id="arsip-riwayat-isi"></div>
+          </div>
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">🗄️ ARSIP BULANAN</div>
+                <div class="card-title arsip-judul"><svg class="arsip-ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10"/><path d="M10 12.5h4"/></svg>ARSIP BULANAN</div>
                 <div style="font-size:13px; color:var(--text-muted); font-weight:600; margin-top:2px;">
                   Pindahkan transaksi yang sudah selesai ke VIJAYA DATABASE ARSIP.
                 </div>
@@ -147,6 +188,23 @@
           </div>
         </section>
 <!-- ===== JENDELA (dipasang di bawah halaman, urutan tetap) ===== -->
+  <div id="modal-bersih" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title arsip-judul" style="color:var(--primary);"><svg class="arsip-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M14.5 4.5 9 13"/><path d="M6.5 13h7l1.5 7H5z"/></svg><span id="bersih-judul">Bersihkan Data?</span></div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-bersih')" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <table class="arsip-tbl"><tr><th>Jenis data</th><th>Jumlah baris</th></tr><tbody id="bersih-tabel"></tbody></table>
+        <div class="arsip-simpan-saran" style="margin-top:14px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><div>File <strong id="bersih-namafile"></strong> akan terunduh otomatis. Data baru dihapus kalau jumlah baris di file cocok. Simpan file ini baik-baik: data yang dihapus tidak bisa dikembalikan dari aplikasi.</div></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-bersih')">BATAL</button>
+        <button class="btn btn-primary" id="btn-bersih-jalan" onclick="jalankanBersih()">YA, CADANGKAN &amp; HAPUS</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Konfirmasi Arsip Bulanan -->
   <div id="modal-arsip-confirm" class="modal-overlay">
     <div class="modal-box">

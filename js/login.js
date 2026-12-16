@@ -57,7 +57,7 @@
                   ? 'Selamat datang kembali di Database VIJAYA\nAdmin • Semua Cabang'
                   : `Selamat datang kembali di Database VIJAYA\nCabang ${res.user.cabang}`;
                 unlockActionButton('btn-login');
-                showActionSuccess("Login Successful", loginDesc);
+                showActionSuccess("Login Berhasil", loginDesc);
               }, 1400);
             } else {
               unlockActionButton('btn-login');

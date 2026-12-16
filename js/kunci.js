@@ -144,7 +144,7 @@
         const logoutDesc = (prevUser && prevUser.role === 'ADMIN / OWNER')
           ? 'Sampai jumpa kembali di Database VIJAYA\nAdmin • Semua Cabang'
           : `Sampai jumpa kembali di Database VIJAYA\nCabang ${(prevUser && prevUser.cabang) ? prevUser.cabang : ''}`;
-        showActionSuccess("Logout Successful", logoutDesc);
+        showActionSuccess("Logout Berhasil", logoutDesc);
       }
 
       function initLockPatternCanvas() {

@@ -57,7 +57,7 @@
                 </div>
                 ${metaInfoHtml}
                 <div class="blocking-item-reason">
-                  ⚠ Alasan: ${escapeHTML(item.alasan)}
+                  ${IKON_TEKS.awas}Alasan: ${escapeHTML(item.alasan)}
                 </div>
                 <div class="blocking-item-footer">
                   <button type="button" class="btn btn-primary btn-sm" onclick="trackingLihatDiHistori('${escapeHTML(item.tab || 'pb')}', '${escapeHTML(item.id)}', '${escapeHTML(item.tanggal || '')}')">
@@ -70,7 +70,7 @@
 
           contentHtml = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <span style="font-size:16px; font-weight:900; color:var(--accent-red);">${escapeHTML(data.statusMessage)}</span>
+              <span style="font-size:16px; font-weight:900; color:var(--accent-red);">${statusArsipHTML(data.statusMessage)}</span>
               <span class="badge badge-danger">${blockingList.length} Transaksi Penghambat</span>
             </div>
             <div style="font-size:13.5px; color:#475569; line-height:1.5;">${escapeHTML(data.message)}</div>
@@ -89,19 +89,19 @@
         } else if (data.siapArsip) {
           contentHtml = `
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:16px; font-weight:900; color:#047857;">${escapeHTML(data.statusMessage)}</span>
+              <span style="font-size:16px; font-weight:900; color:#047857;">${statusArsipHTML(data.statusMessage)}</span>
               <span class="badge badge-done">0 PENGHAMBAT • SIAP PROSES</span>
             </div>
             <div style="font-size:13.5px; color:#334155; line-height:1.5;">${escapeHTML(data.message)}</div>
             <div style="display:flex; justify-content:flex-end; margin-top:4px;">
               <button class="btn btn-primary" onclick="loadPreviewArsip('${escapeHTML(dari)}', '${escapeHTML(sampai)}')">
-                👁 LIHAT PREVIEW ARSIP
+                ${IKON_TEKS.mata}LIHAT PREVIEW ARSIP
               </button>
             </div>
           `;
         } else {
           contentHtml = `
-            <div style="font-size:15px; font-weight:800; color:#475569;">${escapeHTML(data.statusMessage)}</div>
+            <div style="font-size:15px; font-weight:800; color:#475569;">${statusArsipHTML(data.statusMessage)}</div>
             <div style="font-size:13px; color:#64748b;">${escapeHTML(data.message)}</div>
           `;
         }
@@ -269,9 +269,9 @@
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:12px; border-top:1px solid #e2e8f0;">
-              <span style="font-size:12.5px; color:#64748b; font-weight:700;">⚠ Proses arsip hanya dapat dijalankan setelah verifikasi preview selesai.</span>
+              <span style="font-size:12.5px; color:#64748b; font-weight:700;">${IKON_TEKS.awas}Proses arsip hanya dapat dijalankan setelah verifikasi preview selesai.</span>
               <button class="btn btn-danger-solid" id="btn-run-arsip-data" onclick="openArsipConfirmModal()">
-                🗄️ ARSIPKAN DATA
+                ${IKON_TEKS.kotak}ARSIPKAN DATA
               </button>
             </div>
           </div>
@@ -306,7 +306,7 @@
           return;
         }
 
-        if (!lockActionButton('btn-arsip-confirm-run', '⏳ MEMPROSES...')) return;
+        if (!lockActionButton('btn-arsip-confirm-run', 'MEMPROSES...')) return;
 
         const dari = currentArsipPreview.periode.dari;
         const sampai = currentArsipPreview.periode.sampai;
@@ -326,6 +326,7 @@
             // Callback saat tombol CONTINUE ditekan: refresh data aktif dan reset panel arsip
             resetArsipFilter();
             loadArsipInfo();
+            loadPenyimpanan();
             refreshData(true);
           });
         };
