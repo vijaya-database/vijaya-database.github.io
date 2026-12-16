@@ -33,12 +33,12 @@
         const p = document.getElementById('login-pass').value.trim();
 
         if (!u || !p) {
-          showActionError("Login Failed", "Username dan password wajib diisi untuk masuk ke database.");
+          showActionError("Gagal Masuk", "Username dan password wajib diisi untuk masuk ke database.");
           return;
         }
 
         if (!lockActionButton('btn-login', '⏳ MEMERIKSA...')) return;
-        showActionLoading("Checking Credentials...", "Sistem sedang mengautentikasi akun Anda.");
+        showActionLoading("Memeriksa akun...", "Sedang memeriksa username dan password.");
 
         runReadAction({
           method: 'apiLogin',
@@ -62,12 +62,12 @@
             } else {
               unlockActionButton('btn-login');
               lgGeleng();
-              showActionError("Login Failed", res.message || "Username atau password tidak valid.");
+              showActionError("Gagal Masuk", res.message || "Username atau password tidak valid.");
             }
           },
           onFailure: msg => {
             unlockActionButton('btn-login');
-            showActionError("Login Failed", msg);
+            showActionError("Gagal Masuk", msg);
           }
         });
       }

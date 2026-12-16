@@ -71,15 +71,15 @@
         const notes = document.getElementById('issue-notes').value.trim();
 
         if (!type) {
-          showActionError("Inspection Incomplete", "Silakan pilih salah satu jenis kendala fisik barang.");
+          showActionError("Pemeriksaan Belum Lengkap", "Silakan pilih salah satu jenis kendala fisik barang.");
           return;
         }
         if ((type === 'JUMLAH KURANG' || type === 'RUSAK' || type === 'BELUM DITERIMA') && !notes) {
-          showActionError("Inspection Incomplete", "Catatan rincian kendala wajib diisi.");
+          showActionError("Pemeriksaan Belum Lengkap", "Catatan rincian kendala wajib diisi.");
           return;
         }
         if ((type === 'JUMLAH KURANG' || type === 'RUSAK') && (!qtyVal || Number(qtyVal) < 0)) {
-          showActionError("Inspection Incomplete", "Jumlah kuantitas terkait wajib diisi dengan benar.");
+          showActionError("Pemeriksaan Belum Lengkap", "Jumlah kuantitas terkait wajib diisi dengan benar.");
           return;
         }
 
@@ -169,11 +169,11 @@
         const stagedList = tx.items.map(it => staffStagedInspection[it.idDetail]).filter(Boolean);
         if (stagedList.length === 0) {
           unlockActionButton('btn-save-inspection');
-          showActionError("Inspection Failed", "Belum ada item pemeriksaan fisik yang ditandai.");
+          showActionError("Pemeriksaan Gagal Disimpan", "Belum ada item pemeriksaan fisik yang ditandai.");
           return;
         }
 
-        showActionLoading("Saving Inspection...", "Mengirim laporan kondisi fisik barang ke server.");
+        showActionLoading("Menyimpan pemeriksaan...", "Mengirim laporan kondisi fisik barang ke server.");
 
         let sendIndex = 0;
         let lastOverallStatus = tx.statusFisik;
@@ -184,7 +184,7 @@
               delete staffStagedInspection[st.idDetail];
             });
             unlockActionButton('btn-save-inspection');
-            showActionSuccess("Inspection Saved", "Hasil pemeriksaan fisik barang berhasil disimpan.");
+            showActionSuccess("Pemeriksaan Tersimpan", "Hasil pemeriksaan fisik barang berhasil disimpan.");
             openDetailView('pb', txId);
             menuGambarUlang('histori');
             renderPbCards();
@@ -210,7 +210,7 @@
               key: 'INSP|' + payload.idTransaksi + '|' + payload.idDetail + '|' + saNorm(payload.hasil) + '|' + (payload.qtyAktual || '') + '|' + saNorm(payload.catatan),
               prefix: 'INSP',
               method: 'apiSubmitPemeriksaanFisikItem',
-              title: "Saving Inspection...",
+              title: "Menyimpan pemeriksaan...",
               buildArgs: aid => [Object.assign({}, payload, { clientActionId: aid }), currentUser],
               baseline: () => {
                 const it0 = tx.items.find(x => x.idDetail === payload.idDetail);
@@ -240,12 +240,12 @@
                 // Item yang sudah tersimpan tidak boleh terkirim lagi saat user mengulang simpan
                 delete staffStagedInspection[payload.idDetail];
                 sendIndex++;
-                if (sendIndex < stagedList.length) showActionLoading("Saving Inspection...", "Mengirim laporan kondisi fisik barang ke server.");
+                if (sendIndex < stagedList.length) showActionLoading("Menyimpan pemeriksaan...", "Mengirim laporan kondisi fisik barang ke server.");
                 sendNext();
               },
               onFailure: info => {
                 unlockActionButton('btn-save-inspection');
-                showActionError("Inspection Failed", info.message);
+                showActionError("Pemeriksaan Gagal Disimpan", info.message);
               }
             });
           }

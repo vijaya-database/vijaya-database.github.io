@@ -33,24 +33,24 @@
     <div id="notif-card-loading" class="action-notif-card" style="display:none;">
       <div class="ippo-av ld" aria-hidden="true"><div class="ippo-ring"></div><div class="ippo-face pol-happy"><video data-clip="ippo-tunggu.mp4" muted loop playsinline preload="none"></video></div><div class="ippo-badge"></div></div>
       <div class="ippo-paws" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12.4c-2.8 0-5.2 2.6-5.2 4.8 0 1.6 1.1 2.5 2.6 2.5 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.5 0 2.6-.9 2.6-2.5 0-2.2-2.4-4.8-5.2-4.8z"/><ellipse cx="5.8" cy="10.6" rx="1.7" ry="2.3"/><ellipse cx="9.6" cy="6.4" rx="1.8" ry="2.5"/><ellipse cx="14.4" cy="6.4" rx="1.8" ry="2.5"/><ellipse cx="18.2" cy="10.6" rx="1.7" ry="2.3"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12.4c-2.8 0-5.2 2.6-5.2 4.8 0 1.6 1.1 2.5 2.6 2.5 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.5 0 2.6-.9 2.6-2.5 0-2.2-2.4-4.8-5.2-4.8z"/><ellipse cx="5.8" cy="10.6" rx="1.7" ry="2.3"/><ellipse cx="9.6" cy="6.4" rx="1.8" ry="2.5"/><ellipse cx="14.4" cy="6.4" rx="1.8" ry="2.5"/><ellipse cx="18.2" cy="10.6" rx="1.7" ry="2.3"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12.4c-2.8 0-5.2 2.6-5.2 4.8 0 1.6 1.1 2.5 2.6 2.5 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.5 0 2.6-.9 2.6-2.5 0-2.2-2.4-4.8-5.2-4.8z"/><ellipse cx="5.8" cy="10.6" rx="1.7" ry="2.3"/><ellipse cx="9.6" cy="6.4" rx="1.8" ry="2.5"/><ellipse cx="14.4" cy="6.4" rx="1.8" ry="2.5"/><ellipse cx="18.2" cy="10.6" rx="1.7" ry="2.3"/></svg></div>
-      <div class="action-notif-title" id="notif-loading-title">Processing...</div>
-      <div class="action-notif-desc" id="notif-loading-desc" style="margin-bottom:6px;">Please wait while the system processes your request.</div>
+      <div class="action-notif-title" id="notif-loading-title">Sedang diproses...</div>
+      <div class="action-notif-desc" id="notif-loading-desc" style="margin-bottom:6px;">Tunggu sebentar, data sedang diproses.</div>
     </div>
 
     <div id="notif-card-success" class="action-notif-card" style="display:none;">
-      <button class="action-notif-close-btn" onclick="closeActionNotification()" title="Close">✕</button>
+      <button class="action-notif-close-btn" onclick="closeActionNotification()" title="Tutup" aria-label="Tutup">✕</button>
       <div class="ippo-av ok" aria-hidden="true"><div class="ippo-ring"></div><div class="ippo-face pol-happy"><video data-clip="ippo-senang.mp4" muted loop playsinline preload="none"></video></div><div class="ippo-badge">✓</div></div>
-      <div class="action-notif-title" id="notif-success-title">Success</div>
-      <div class="action-notif-desc" id="notif-success-desc">Your request has been successfully executed.</div>
+      <div class="action-notif-title" id="notif-success-title">Berhasil</div>
+      <div class="action-notif-desc" id="notif-success-desc">Data berhasil diproses.</div>
       <button class="btn btn-primary action-notif-btn" id="notif-success-btn" onclick="closeActionNotification()">LANJUTKAN</button>
     </div>
 
     <div id="notif-card-error" class="action-notif-card" style="display:none;">
-      <button class="action-notif-close-btn" onclick="closeActionNotification()" title="Close">✕</button>
+      <button class="action-notif-close-btn" onclick="closeActionNotification()" title="Tutup" aria-label="Tutup">✕</button>
       <div class="ippo-av err" aria-hidden="true"><div class="ippo-ring"></div><div class="ippo-face pol-happy"><video data-clip="ippo-bingung.mp4" muted loop playsinline preload="none"></video></div><div class="ippo-badge">!</div></div>
-      <div class="action-notif-title" id="notif-error-title">Failed</div>
-      <div class="action-notif-desc" id="notif-error-desc">An error occurred while processing the request.</div>
-      <button class="btn btn-danger-solid action-notif-btn" id="notif-error-btn" onclick="closeActionNotification()">TRY AGAIN</button>
+      <div class="action-notif-title" id="notif-error-title">Gagal</div>
+      <div class="action-notif-desc" id="notif-error-desc">Terjadi masalah saat memproses data.</div>
+      <button class="btn btn-danger-solid action-notif-btn" id="notif-error-btn" onclick="closeActionNotification()">COBA LAGI</button>
     </div>
 
   </div>

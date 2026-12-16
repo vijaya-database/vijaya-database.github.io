@@ -82,7 +82,7 @@
             if (adminLocalChecklist[`${tx.id}_${it.idDetail}`]) checkedCount++;
           });
           if (checkedCount < tx.items.length) {
-            showActionError("Items Incomplete", `Masih ada item yang belum diperiksa (${checkedCount} / ${tx.items.length} selesai). Silakan periksa kembali melalui menu DETAIL.`);
+            showActionError("Barang Belum Semua Dicentang", `Masih ada item yang belum diperiksa (${checkedCount} / ${tx.items.length} selesai). Silakan periksa kembali melalui menu DETAIL.`);
             return;
           }
         }
@@ -100,7 +100,7 @@
         const txId = document.getElementById('pos-pb-txid').textContent;
         closeModal('modal-pos-pb');
         closeModal('modal-detail-view');
-        showActionLoading("Completing POS...", `Memvalidasi transaksi ${txId} sebagai POS DONE.`);
+        showActionLoading("Menyelesaikan POS...", `Memvalidasi transaksi ${txId} sebagai POS DONE.`);
 
         if (isCanvasMode) {
           const item = appData.pindahBarang.find(x => x.id === txId);
@@ -111,7 +111,7 @@
           }
           setTimeout(() => {
             unlockActionButton('btn-pos-pb-confirm');
-            showActionSuccess("Status: POS DONE", `Transaksi Pindah Barang ${txId} berhasil diselesaikan.`);
+            showActionSuccess("POS Selesai", `Transaksi Pindah Barang ${txId} berhasil diselesaikan.`);
             renderPbCards();
             menuGambarUlang('histori');
           }, 300);
@@ -120,7 +120,7 @@
             key: 'POSPB|' + txId,
             prefix: 'POSPB',
             method: 'apiSelesaikanPosPindahBarang',
-            title: "Completing POS...",
+            title: "Menyelesaikan POS...",
             buildArgs: aid => [txId, currentUser, aid],
             verify: fresh => {
               const t = (((fresh.data || {}).pindahBarang) || []).find(x => x.id === txId);
@@ -130,13 +130,13 @@
               const item = appData.pindahBarang.find(x => x.id === txId);
               if (item) item.statusPos = 'POS DONE';
               unlockActionButton('btn-pos-pb-confirm');
-              showActionSuccess("Status: POS DONE", `Transaksi Pindah Barang ${txId} berhasil diselesaikan.`);
+              showActionSuccess("POS Selesai", `Transaksi Pindah Barang ${txId} berhasil diselesaikan.`);
               renderPbCards();
               menuGambarUlang('histori');
             },
             onFailure: info => {
               unlockActionButton('btn-pos-pb-confirm');
-              showActionError("Action Failed", info.message);
+              showActionError("Gagal Diproses", info.message);
             }
           });
         }

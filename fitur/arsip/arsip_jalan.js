@@ -149,11 +149,11 @@
       }
 
       function loadPreviewArsip(dari, sampai) {
-        showActionLoading("Loading Preview...", `Mengumpulkan rincian transaksi periode ${dari} s/d ${sampai}.`);
+        showActionLoading("Menyiapkan daftar...", `Mengumpulkan rincian transaksi periode ${dari} s/d ${sampai}.`);
 
         const handlePreviewResult = (res) => {
           if (!res.success) {
-            showActionError("Preview Failed", res.message || "Gagal memuat preview arsip.");
+            showActionError("Daftar Gagal Dimuat", res.message || "Gagal memuat preview arsip.");
             return;
           }
           currentArsipPreview = res;
@@ -213,7 +213,7 @@
             args: [dari, sampai, currentUser],
             failMsg: "Koneksi ke server gagal saat mengambil preview. Silakan coba lagi.",
             onResult: handlePreviewResult,
-            onFailure: msg => showActionError("Preview Failed", msg)
+            onFailure: msg => showActionError("Daftar Gagal Dimuat", msg)
           });
         }
       }
@@ -282,7 +282,7 @@
 
       function openArsipConfirmModal() {
         if (!currentArsipPreview || !currentArsipPreview.periode) {
-          showActionError("Action Blocked", "Silakan periksa kelayakan dan buka preview terlebih dahulu.");
+          showActionError("Belum Bisa Diarsipkan", "Silakan periksa kelayakan dan buka preview terlebih dahulu.");
           return;
         }
 
@@ -302,7 +302,7 @@
         closeModal('modal-arsip-confirm');
 
         if (!currentArsipPreview || !currentArsipPreview.periode) {
-          showActionError("Execution Failed", "Data preview arsip tidak ditemukan. Silakan ulangi pengecekan kelayakan.");
+          showActionError("Arsip Gagal Dijalankan", "Data preview arsip tidak ditemukan. Silakan ulangi pengecekan kelayakan.");
           return;
         }
 
@@ -311,18 +311,18 @@
         const dari = currentArsipPreview.periode.dari;
         const sampai = currentArsipPreview.periode.sampai;
 
-        showActionLoading("Archiving in Progress...", `Menyalin, memverifikasi, dan membersihkan data periode ${dari} s/d ${sampai}. Harap tidak menutup halaman.`);
+        showActionLoading("Sedang mengarsipkan...", `Menyalin, memverifikasi, dan membersihkan data periode ${dari} s/d ${sampai}. Harap tidak menutup halaman.`);
 
         const handleExecuteResult = (res) => {
           if (!res || !res.success || res.verified === false) {
             unlockActionButton('btn-arsip-confirm-run');
-            showActionError("Archive Failed", res?.message || "Proses arsip gagal atau verifikasi tidak lengkap. Seluruh data aktif tetap aman.");
+            showActionError("Arsip Gagal", res?.message || "Proses arsip gagal atau verifikasi tidak lengkap. Seluruh data aktif tetap aman.");
             return;
           }
 
           const desc = `Data periode ${dari} s/d ${sampai} BERHASIL DIPINDAHKAN dan diverifikasi ke VIJAYA DATABASE ARSIP.`;
           unlockActionButton('btn-arsip-confirm-run');
-          showActionSuccess("Archive Successful", desc, () => {
+          showActionSuccess("Arsip Berhasil", desc, () => {
             // Callback saat tombol CONTINUE ditekan: refresh data aktif dan reset panel arsip
             resetArsipFilter();
             loadArsipInfo();
@@ -358,7 +358,7 @@
             key: 'ARSIP|' + dari + '|' + sampai,
             prefix: 'ARSIP',
             method: 'apiExecuteArsip',
-            title: "Archiving in Progress...",
+            title: "Sedang mengarsipkan...",
             defaultFail: "Proses arsip gagal atau verifikasi tidak lengkap. Seluruh data aktif tetap aman.",
             buildArgs: aid => [dari, sampai, currentUser, aid],
             verifyFetch: { method: 'apiPreviewArsip', args: [dari, sampai, currentUser] },
@@ -372,7 +372,7 @@
             onSuccess: handleExecuteResult,
             onFailure: info => {
               unlockActionButton('btn-arsip-confirm-run');
-              showActionError("Archive Failed", info.message);
+              showActionError("Arsip Gagal", info.message);
             }
           });
         }

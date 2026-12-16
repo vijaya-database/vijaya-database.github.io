@@ -135,7 +135,7 @@
         if (!silent) showActionLoading("Mengambil Data...", "Mengambil data mutasi dan transaksi terbaru.");
         if (isCanvasMode) {
           setTimeout(() => {
-            if (!silent) showActionSuccess("Data Synchronized", "Daftar antrean dan histori telah diperbarui.");
+            if (!silent) showActionSuccess("Data Diperbarui", "Daftar antrean dan histori telah diperbarui.");
             menuGambarUlang();
           }, 300);
         } else {
@@ -154,7 +154,7 @@
               if (res.aktifDari) aktifDari = res.aktifDari;
               ['pb', 'as', 'ck'].forEach(mergeArsipInto);
               menuGambarUlang();
-              if (!silent) showActionSuccess("Data Synchronized", "Daftar antrean dan histori telah diperbarui.");
+              if (!silent) showActionSuccess("Data Diperbarui", "Daftar antrean dan histori telah diperbarui.");
             },
             onFailure: msg => {
               if (!silent) showActionError("Gagal Memuat Data", msg);
@@ -167,7 +167,7 @@
       function removeRow(btn) {
         const parent = btn.parentElement;
         if (parent.parentElement.children.length > 1) parent.remove();
-        else showActionError("Action Restricted", "Minimal harus ada satu baris item yang aktif.");
+        else showActionError("Belum Bisa Dihapus", "Minimal harus ada satu baris item yang aktif.");
       }
 
       function getNextMaxId(list, prefix) {

@@ -40,7 +40,7 @@
           .withSuccessHandler(res => {
             if (isSessionExpiredRes(res)) { handleSessionExpired(); return; }
             if (res && res.success) render(res.users);
-            else showActionError("Account Failed", (res && res.message) || "Daftar akun tidak dapat dimuat.");
+            else showActionError("Gagal Memuat Akun", (res && res.message) || "Daftar akun tidak dapat dimuat.");
           })
           .withFailureHandler(() => { showActionError("Gagal Memuat Akun", "Daftar akun gagal dimuat. Silakan coba lagi."); })
           .apiGetUsers(currentUser);
@@ -254,11 +254,11 @@
         const cabang = (role === 'STAFF') ? document.getElementById('u-modal-cabang').value : 'SEMUA CABANG';
 
         if (!nama || !username) {
-          showActionError("Account Failed", "Nama lengkap dan username wajib diisi.");
+          showActionError("Akun Gagal Disimpan", "Nama lengkap dan username wajib diisi.");
           return;
         }
         if (!isEditingUser && !pass) {
-          showActionError("Account Failed", "Password wajib diisi untuk akun baru.");
+          showActionError("Akun Gagal Disimpan", "Password wajib diisi untuk akun baru.");
           return;
         }
 
@@ -276,12 +276,12 @@
           pattern: (modalPatternValue === "__KEEP__") ? undefined : modalPatternValue
         };
         closeModal('modal-user');
-        showActionLoading("Saving Account...", "Memperbarui konfigurasi akun pengguna.");
+        showActionLoading("Menyimpan akun...", "Sedang menyimpan data akun.");
 
         if (isCanvasMode) {
           setTimeout(() => {
             unlockActionButton('btn-user-save');
-            showActionSuccess("Account Saved", `Akun ${username} berhasil diperbarui.`);
+            showActionSuccess("Akun Tersimpan", `Akun ${username} berhasil diperbarui.`);
             renderAccountList();
           }, 300);
         } else {
@@ -289,7 +289,7 @@
             key: 'USER|' + username + '|' + [payload.isEdit, nama, role, cabang, status].join('|'),
             prefix: 'USER',
             method: 'apiSaveUser',
-            title: "Saving Account...",
+            title: "Menyimpan akun...",
             buildArgs: aid => [Object.assign({}, payload, { clientActionId: aid }), currentUser],
             verifyFetch: { method: 'apiGetUsers', args: [currentUser] },
             verify: fresh => {
@@ -304,12 +304,12 @@
             },
             onSuccess: res => {
               unlockActionButton('btn-user-save');
-              showActionSuccess("Account Saved", `Akun ${username} berhasil disimpan.`);
+              showActionSuccess("Akun Tersimpan", `Akun ${username} berhasil disimpan.`);
               renderAccountList();
             },
             onFailure: info => {
               unlockActionButton('btn-user-save');
-              showActionError("Account Failed", info.message);
+              showActionError("Akun Gagal Disimpan", info.message);
             }
           });
         }

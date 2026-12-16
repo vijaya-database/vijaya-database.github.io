@@ -263,7 +263,7 @@
             if (adminLocalChecklist[`${tx.id}_${it.idDetail}`]) checkedCount++;
           });
           if (checkedCount < tx.items.length) {
-            showActionError("Items Incomplete", `Masih ada item yang belum dicentang (${checkedCount} / ${tx.items.length} selesai). Silakan periksa kembali melalui menu DETAIL.`);
+            showActionError("Barang Belum Semua Dicentang", `Masih ada item yang belum dicentang (${checkedCount} / ${tx.items.length} selesai). Silakan periksa kembali melalui menu DETAIL.`);
             return;
           }
         }
@@ -281,7 +281,7 @@
         const txId = document.getElementById('pos-as-txid').textContent;
         closeModal('modal-pos-as');
         closeModal('modal-detail-view');
-        showActionLoading("Completing Assembling...", `Memvalidasi transaksi assembling ${txId} ke status POS DONE.`);
+        showActionLoading("Menyelesaikan Assembling...", `Memvalidasi transaksi assembling ${txId} ke status POS DONE.`);
 
         if (isCanvasMode) {
           const item = appData.assembling.find(x => x.id === txId);
@@ -292,7 +292,7 @@
           }
           setTimeout(() => {
             unlockActionButton('btn-pos-as-confirm');
-            showActionSuccess("Status: POS DONE", `Transaksi Assembling ${txId} berhasil diselesaikan.`);
+            showActionSuccess("POS Selesai", `Transaksi Assembling ${txId} berhasil diselesaikan.`);
             renderAsCards();
             menuGambarUlang('histori');
           }, 300);
@@ -301,7 +301,7 @@
             key: 'POSAS|' + txId,
             prefix: 'POSAS',
             method: 'apiSelesaikanAssembling',
-            title: "Completing POS...",
+            title: "Menyelesaikan POS...",
             buildArgs: aid => [txId, currentUser, aid],
             verify: fresh => {
               const t = (((fresh.data || {}).assembling) || []).find(x => x.id === txId);
@@ -311,13 +311,13 @@
               const item = appData.assembling.find(x => x.id === txId);
               if (item) item.statusPos = 'POS DONE';
               unlockActionButton('btn-pos-as-confirm');
-              showActionSuccess("Status: POS DONE", `Transaksi Assembling ${txId} berhasil diselesaikan.`);
+              showActionSuccess("POS Selesai", `Transaksi Assembling ${txId} berhasil diselesaikan.`);
               renderAsCards();
               menuGambarUlang('histori');
             },
             onFailure: info => {
               unlockActionButton('btn-pos-as-confirm');
-              showActionError("Action Failed", info.message);
+              showActionError("Gagal Diproses", info.message);
             }
           });
         }

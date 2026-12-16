@@ -163,26 +163,26 @@
         const sampai = document.getElementById('arsip-filter-to').value;
 
         if (!dari || !sampai) {
-          showActionError("Validation Failed", "Periode tanggal DARI dan SAMPAI wajib diisi.");
+          showActionError("Isian Belum Benar", "Periode tanggal DARI dan SAMPAI wajib diisi.");
           return;
         }
 
         if (dari > sampai) {
-          showActionError("Validation Failed", "Tanggal DARI tidak boleh lebih besar dari tanggal SAMPAI.");
+          showActionError("Isian Belum Benar", "Tanggal DARI tidak boleh lebih besar dari tanggal SAMPAI.");
           return;
         }
 
         const batasErr = arsipRangeError(dari, sampai);
         if (batasErr) {
-          showActionError("Validation Failed", batasErr);
+          showActionError("Isian Belum Benar", batasErr);
           return;
         }
 
-        showActionLoading("Checking Eligibility...", `Memeriksa transaksi PENDING pada periode ${dari} s/d ${sampai}.`);
+        showActionLoading("Mengecek data...", `Memeriksa transaksi PENDING pada periode ${dari} s/d ${sampai}.`);
 
         const handleResult = (res) => {
           if (!res.success) {
-            showActionError("Check Failed", res.message || "Gagal memeriksa kelayakan arsip.");
+            showActionError("Gagal Mengecek", res.message || "Gagal memeriksa kelayakan arsip.");
             return;
           }
           currentArsipEligibility = res;
@@ -271,7 +271,7 @@
             args: [dari, sampai, currentUser],
             failMsg: "Koneksi ke server gagal saat memeriksa kelayakan. Silakan coba lagi.",
             onResult: handleResult,
-            onFailure: msg => showActionError("Check Failed", msg)
+            onFailure: msg => showActionError("Gagal Mengecek", msg)
           });
         }
       }

@@ -72,7 +72,7 @@
         if (passInput) { passInput.value = ''; passInput.type = 'password'; }
         clearUsernameUnlessRemembered();
         unlockActionButton('btn-login');
-        showActionError("Session Expired", "Sesi Anda sudah berakhir. Silakan login kembali.");
+        showActionError("Sesi Habis", "Sesi Anda sudah berakhir. Silakan login kembali.");
       }
       function saIsDefiniteFail(res) {
         if (!res) return false;

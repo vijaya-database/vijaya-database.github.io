@@ -97,7 +97,7 @@
       function verifyAdminPin() {
         if (isCanvasMode) {
           document.getElementById('lock-screen').style.display = 'none';
-          showActionSuccess("Session Restored", "Akses admin berhasil dipulihkan.");
+          showActionSuccess("Akses Dibuka Lagi", "Akses admin berhasil dipulihkan.");
         } else {
           runReadAction({
             method: 'apiVerifyLock',
@@ -105,7 +105,7 @@
             onResult: res => {
               if (res.success) {
                 document.getElementById('lock-screen').style.display = 'none';
-                showActionSuccess("Session Restored", "Akses admin berhasil dipulihkan.");
+                showActionSuccess("Akses Dibuka Lagi", "Akses admin berhasil dipulihkan.");
               } else {
                 document.getElementById('lock-error-msg').textContent = res.message;
                 setTimeout(clearPin, 600);
@@ -227,7 +227,7 @@
         const patternValue = selectedLockNodes.join('');
         if (isCanvasMode) {
           document.getElementById('lock-screen').style.display = 'none';
-          showActionSuccess("Session Restored", "Pola berhasil diverifikasi.");
+          showActionSuccess("Akses Dibuka Lagi", "Pola berhasil diverifikasi.");
         } else {
           runReadAction({
             method: 'apiVerifyLock',
@@ -235,7 +235,7 @@
             onResult: res => {
               if (res.success) {
                 document.getElementById('lock-screen').style.display = 'none';
-                showActionSuccess("Session Restored", "Pola berhasil diverifikasi.");
+                showActionSuccess("Akses Dibuka Lagi", "Pola berhasil diverifikasi.");
               } else {
                 document.getElementById('lock-error-msg').textContent = res.message || "Pola salah";
                 setTimeout(() => {

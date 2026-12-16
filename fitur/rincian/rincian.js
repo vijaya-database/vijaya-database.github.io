@@ -18,7 +18,7 @@
         closeModal('modal-reject-confirm');
         closeModal('modal-detail-view');
 
-        showActionLoading("Rejecting Transaction...", `Mengubah status transaksi ${id} menjadi DITOLAK.`);
+        showActionLoading("Menolak transaksi...", `Mengubah status transaksi ${id} menjadi DITOLAK.`);
 
         const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
 
@@ -32,7 +32,7 @@
                 item.waktuDitolak = now;
               }
               unlockActionButton('btn-reject-confirm');
-              showActionSuccess("Transaction Rejected", `Pindah Barang ${id} berhasil ditolak dan tidak akan diproses lebih lanjut.`);
+              showActionSuccess("Transaksi Ditolak", `Pindah Barang ${id} berhasil ditolak dan tidak akan diproses lebih lanjut.`);
               menuGambarUlang('pindah-barang');
             } else if (type === 'as') {
               const item = appData.assembling.find(x => x.id === id);
@@ -42,7 +42,7 @@
                 item.waktuDitolak = now;
               }
               unlockActionButton('btn-reject-confirm');
-              showActionSuccess("Transaction Rejected", `Assembling ${id} berhasil ditolak dan tidak akan diproses lebih lanjut.`);
+              showActionSuccess("Transaksi Ditolak", `Assembling ${id} berhasil ditolak dan tidak akan diproses lebih lanjut.`);
               menuGambarUlang('assembling');
             }
             menuGambarUlang('histori');
@@ -54,7 +54,7 @@
               key: 'TOLAK|' + type + '|' + id,
               prefix: 'TOLAK',
               method: apiMethod,
-              title: "Rejecting Transaction...",
+              title: "Menolak transaksi...",
               buildArgs: aid => [id, currentUser, aid],
               verify: fresh => {
                 const lst = ((fresh.data || {})[type === 'pb' ? 'pindahBarang' : 'assembling']) || [];
@@ -70,7 +70,7 @@
                     item.waktuDitolak = now;
                   }
                   unlockActionButton('btn-reject-confirm');
-                  showActionSuccess("Transaction Rejected", `Pindah Barang ${id} berhasil ditolak dan tidak akan diproses lebih lanjut.`);
+                  showActionSuccess("Transaksi Ditolak", `Pindah Barang ${id} berhasil ditolak dan tidak akan diproses lebih lanjut.`);
                   menuGambarUlang('pindah-barang');
                 } else {
                   const item = appData.assembling.find(x => x.id === id);
@@ -80,19 +80,19 @@
                     item.waktuDitolak = now;
                   }
                   unlockActionButton('btn-reject-confirm');
-                  showActionSuccess("Transaction Rejected", `Assembling ${id} berhasil ditolak dan tidak akan diproses lebih lanjut.`);
+                  showActionSuccess("Transaksi Ditolak", `Assembling ${id} berhasil ditolak dan tidak akan diproses lebih lanjut.`);
                   menuGambarUlang('assembling');
                 }
                 menuGambarUlang('histori');
               },
               onFailure: info => {
                 unlockActionButton('btn-reject-confirm');
-                showActionError("Reject Failed", info.message);
+                showActionError("Gagal Menolak", info.message);
               }
             });
           } else {
             unlockActionButton('btn-reject-confirm');
-            showActionSuccess("Transaction Rejected", `Transaksi ${id} telah ditandai DITOLAK.`);
+            showActionSuccess("Transaksi Ditolak", `Transaksi ${id} telah ditandai DITOLAK.`);
             refreshData(true);
           }
         }
