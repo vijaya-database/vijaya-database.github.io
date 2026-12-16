@@ -7,20 +7,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Caveat:wght@600&family=Chewy&family=Fredoka:wght@600&display=swap" rel="stylesheet">
-  <!-- Gaya bersama (urutan wajib tetap). Gaya khusus menu ada di folder menunya, dimuat saat menu dibuka -->
-  <link rel="stylesheet" href="css/dasar.css?v=2026-12-16g">
-  <link rel="stylesheet" href="css/komponen.css?v=2026-12-16g">
-  <link rel="stylesheet" href="css/notifikasi.css?v=2026-12-16g">
-  <link rel="stylesheet" href="css/kerangka.css?v=2026-12-16g">
-  <link rel="stylesheet" href="css/bayangan.css?v=2026-12-16g">
-  <link rel="stylesheet" href="css/login.css?v=2026-12-16g">
+  <!-- NOMOR VERSI: SATU-SATUNYA tempat. Naikkan tiap revisi tampilan; semua file di bawah & file menu otomatis ikut nomor ini -->
+  <meta name="versi" content="2026-12-16i">
+  <script>
+    window.VERSI_APP = document.querySelector('meta[name="versi"]').content;
+    function muatFile(d) { document.write(d.map(f => f.endsWith('.css') ? '<link rel="stylesheet" href="' + f + '?v=' + VERSI_APP + '">' : '<script src="' + f + '?v=' + VERSI_APP + '"><\/script>').join('')); }
+    // Gaya bersama (urutan wajib tetap). Gaya khusus menu ada di folder menunya, dimuat saat menu dibuka
+    muatFile(['css/dasar.css', 'css/komponen.css', 'css/notifikasi.css', 'css/kerangka.css', 'css/bayangan.css', 'css/login.css']);
+  </script>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#A04858">
   <link rel="icon" type="image/png" href="favicon-32.png">
   <link rel="apple-touch-icon" href="ikon-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Vijaya">
-  <script src="js/jembatan.js?v=2026-12-16g"></script>
+  <script>muatFile(['js/jembatan.js']);</script>
   <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head>
 <body data-runtime-mode="production">
@@ -113,6 +114,7 @@
 
         <div class="login-footer-wrap">
           <div class="login-footer-text"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12.4c-2.8 0-5.2 2.6-5.2 4.8 0 1.6 1.1 2.5 2.6 2.5 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.5 0 2.6-.9 2.6-2.5 0-2.2-2.4-4.8-5.2-4.8z"></path><ellipse cx="5.8" cy="10.6" rx="1.7" ry="2.3" transform="rotate(-18 5.8 10.6)"></ellipse><ellipse cx="9.6" cy="6.4" rx="1.8" ry="2.5" transform="rotate(-6 9.6 6.4)"></ellipse><ellipse cx="14.4" cy="6.4" rx="1.8" ry="2.5" transform="rotate(6 14.4 6.4)"></ellipse><ellipse cx="18.2" cy="10.6" rx="1.7" ry="2.3" transform="rotate(18 18.2 10.6)"></ellipse></svg>© VIJAYA DATABASE • Developed by Vira</div>
+          <div class="versi-app" data-versi></div>
         </div>
       </div>
     </div>
@@ -168,6 +170,7 @@
         <div>
           <div id="u-display-name" class="user-info-name">ADMIN VIJAYA</div>
           <div id="u-display-role" class="user-info-meta">ADMIN / OWNER</div>
+          <div class="versi-app" data-versi></div>
         </div>
         <button class="logout-btn-icon" title="Logout" aria-label="Logout" onclick="openLogoutModal()">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -223,6 +226,7 @@
       <div class="modal-header"><div class="modal-title">KONFIRMASI LOG OUT</div></div>
       <div class="modal-body">
         <p style="font-size:14.5px; font-weight:600; color:#334155;">Anda yakin ingin Log Out dari Database VIJAYA?</p>
+        <div class="versi-app" data-versi></div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal('modal-logout')">Batal</button>
@@ -281,12 +285,6 @@
     </div>
   </div>
 
-  <script src="js/config.js?v=2026-12-16g"></script>
-  <script src="js/inti.js?v=2026-12-16g"></script>
-  <script src="js/server.js?v=2026-12-16g"></script>
-  <script src="js/bantu.js?v=2026-12-16g"></script>
-  <script src="js/menu.js?v=2026-12-16g"></script>
-  <script src="js/login.js?v=2026-12-16g"></script>
-  <script src="js/kunci.js?v=2026-12-16g"></script>
+  <script>muatFile(['js/config.js', 'js/inti.js', 'js/server.js', 'js/bantu.js', 'js/menu.js', 'js/login.js', 'js/kunci.js']);</script>
 </body>
 </html>
