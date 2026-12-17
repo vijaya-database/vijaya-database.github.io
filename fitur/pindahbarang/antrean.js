@@ -107,7 +107,7 @@
           if (item) {
             item.statusPos = 'POS DONE';
             item.penyelesaiPos = currentUser.nama;
-            item.waktuSelesaiPos = new Date().toISOString().slice(0, 19).replace('T', ' ');
+            item.waktuSelesaiPos = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' ') /* jam WIB (UTC+7) */;
           }
           setTimeout(() => {
             unlockActionButton('btn-pos-pb-confirm');

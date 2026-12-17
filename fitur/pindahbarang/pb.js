@@ -112,7 +112,7 @@
         if (isCanvasMode) {
           setTimeout(() => {
             const newId = getNextMaxId(appData.pindahBarang, 'PB');
-            const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
+            const now = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' ') /* jam WIB (UTC+7) */;
             const createdTx = {
               id: newId,
               waktu: now,

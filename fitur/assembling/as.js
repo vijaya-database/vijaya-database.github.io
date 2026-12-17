@@ -132,7 +132,7 @@
         if (isCanvasMode) {
           setTimeout(() => {
             const newId = getNextMaxId(appData.assembling, 'AS');
-            const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
+            const now = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' ') /* jam WIB (UTC+7) */;
             const createdTx = {
               id: newId,
               waktu: now,
@@ -288,7 +288,7 @@
           if (item) {
             item.statusPos = 'POS DONE';
             item.penyelesai = currentUser.nama;
-            item.waktuSelesai = new Date().toISOString().slice(0, 19).replace('T', ' ');
+            item.waktuSelesai = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 19).replace('T', ' ') /* jam WIB (UTC+7) */;
           }
           setTimeout(() => {
             unlockActionButton('btn-pos-as-confirm');
