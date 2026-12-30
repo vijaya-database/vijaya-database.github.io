@@ -145,7 +145,7 @@
         document.getElementById('nav-arsip').style.display = isAdmin ? 'flex' : 'none';
 
         setupRoleWorkspaces();
-        navigateMenu('pindah-barang');
+        navigateMenu(ambilMenuNotif() || 'pindah-barang');
         refreshData(true);
       }
 
@@ -173,3 +173,14 @@
 
       window.handleLogin = handleLogin;
       window.togglePasswordVisibility = togglePasswordVisibility;
+
+      // Ketuk notifikasi HP: buka menu terkait (?menu=... saat aplikasi baru dibuka, atau pesan dari sw.js bila sudah terbuka)
+      const MENU_NOTIF = ['pindah-barang', 'assembling', 'closing', 'arsip'];
+      let menuNotif = new URLSearchParams(location.search).get('menu');
+      if (menuNotif) history.replaceState(null, '', location.pathname);
+      function ambilMenuNotif() { const m = MENU_NOTIF.includes(menuNotif) ? menuNotif : null; menuNotif = null; return m; }
+      if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+        const m = e.data && e.data.vdMenu;
+        if (!MENU_NOTIF.includes(m)) return;
+        if (currentUser && document.getElementById('main-layout').style.display !== 'none') navigateMenu(m); else menuNotif = m;
+      });

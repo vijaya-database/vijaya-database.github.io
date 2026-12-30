@@ -12,7 +12,7 @@
         'closing':       { html: 'fitur/closing/ck.html', js: ['fitur/closing/ck.js'] },
         'histori':       { html: 'fitur/histori/histori.html', css: 'fitur/histori/histori.css', js: ['fitur/histori/histori.js'], perlu: ['rincian'] },
         'accounts':      { html: 'fitur/akun/akun.html', js: ['fitur/akun/akun.js'] },
-        'arsip':         { html: 'fitur/arsip/arsip.html', js: ['fitur/arsip/arsip.js', 'fitur/arsip/arsip_jalan.js', 'fitur/arsip/xlsx_kecil.js', 'fitur/arsip/penyimpanan.js', 'fitur/arsip/telegram.js', 'fitur/arsip/bersihkan.js'] }
+        'arsip':         { html: 'fitur/arsip/arsip.html', js: ['fitur/arsip/arsip.js', 'fitur/arsip/arsip_jalan.js', 'fitur/arsip/xlsx_kecil.js', 'fitur/arsip/penyimpanan.js', 'fitur/arsip/telegram.js', 'fitur/arsip/push.js', 'fitur/arsip/bersihkan.js'] }
       };
       const menuKait = {}, menuJanji = {}, menuSelesai = {}, skripTermuat = {};
       let menuAktif = '';

@@ -32,7 +32,11 @@
     apiBersihkanBulan: ['api_bersihkan_bulan', ['client_user', 'bulan', 'jumlah_file', 'client_action_id']],
     apiCatatBersihGagal: ['api_catat_bersih_gagal', ['client_user', 'bulan', 'alasan', 'client_action_id']],
     apiInfoTelegram: ['api_info_telegram', ['client_user']],
-    apiUjiTelegram: ['api_uji_telegram', ['client_user']]
+    apiUjiTelegram: ['api_uji_telegram', ['client_user']],
+    apiPushInfo: ['api_push_info', ['client_user']],
+    apiPushDaftar: ['api_push_daftar', ['client_user', 'payload']],
+    apiPushHapus: ['api_push_hapus', ['client_user', 'endpoint']],
+    apiPushUji: ['api_push_uji', ['client_user']]
   };
   var TEKS = { username: 1, password: 1, type: 1, value: 1, id_transaksi: 1, client_action_id: 1, dari: 1, sampai: 1, jenis: 1, bulan: 1, jumlah_file: 1, alasan: 1 };
 
