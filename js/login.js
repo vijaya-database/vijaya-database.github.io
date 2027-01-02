@@ -182,5 +182,5 @@
       if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
         const m = e.data && e.data.vdMenu;
         if (!MENU_NOTIF.includes(m)) return;
-        if (currentUser && document.getElementById('main-layout').style.display !== 'none') navigateMenu(m); else menuNotif = m;
+        if (currentUser && document.getElementById('main-layout').style.display !== 'none') { navigateMenu(m); refreshData('notif'); } else menuNotif = m;
       });

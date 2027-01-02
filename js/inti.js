@@ -151,6 +151,7 @@
       let saNotifNote = '';
       function saMakeNote(res) {
         const st = res && res.notifStatus;
+        if (st === 'SENDING') return '<br><small>Pemberitahuan ke admin menyusul sebentar lagi.</small>';
         if (st === 'SENT') return '<br><small>✅ Admin sudah diberi tahu lewat Telegram.</small>';
         if (st === 'FAILED') return '<br><b>⚠️ Data tersimpan, tapi pemberitahuan Telegram ke admin GAGAL. Kabari admin langsung.</b>';
         if (st === 'SKIPPED') return '<br><b>⚠️ Data tersimpan, tapi Telegram admin belum aktif. Kabari admin langsung.</b>';

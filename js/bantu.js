@@ -82,6 +82,9 @@
       function checkDayRollOver() {
         const currentToday = getJakartaTodayStr();
         if (currentToday !== lastRecordedDateStr) {
+          // Menu Closing (Admin): tanggal ikut pindah ke hari ini, kecuali Admin memang sedang memilih tanggal lain
+          const ckTgl = document.getElementById('ck-filter-date');
+          if (ckTgl && ckTgl.value === lastRecordedDateStr) ckTgl.value = currentToday;
           lastRecordedDateStr = currentToday;
           if (!historiDateManuallyChanged) {
             const histFrom = document.getElementById('hist-filter-from');
@@ -130,8 +133,14 @@
         el.style.display = 'block';
         clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 15000);
       }
+      // silent: true = diam-diam; 'notif' = dari ketuk notifikasi HP (kartu loading tampil lalu hilang sendiri, tanpa kartu berhasil)
       function refreshData(silent) {
         checkDayRollOver();
+        const tampil = id => document.getElementById(id).style.display === 'flex';
+        // Kartu lain / kunci layar sedang tampil: jangan ditimpa, cukup ambil data diam-diam
+        const kartuNotif = silent === 'notif' && !tampil('action-notification-overlay') && !tampil('lock-screen');
+        if (kartuNotif) showActionLoading('Mengambil Data Terbaru...', 'Sedang menampilkan kiriman yang baru masuk.');
+        const tutupKartu = () => { if (kartuNotif && tampil('notif-card-loading')) closeActionNotification(); };
         if (!silent) showActionLoading("Mengambil Data...", "Mengambil data mutasi dan transaksi terbaru.");
         if (isCanvasMode) {
           setTimeout(() => {
@@ -144,6 +153,7 @@
             args: [currentUser],
             failMsg: "Koneksi ke server Google Apps Script terputus.",
             onResult: res => {
+              tutupKartu();
               if (!res || !res.success) {
                 if (!silent) showActionError("Gagal Memuat Data", res?.message || "Data gagal dimuat dari spreadsheet.");
                 else saWarn('Data terbaru gagal dimuat, tampilan mungkin belum update. Muat ulang halaman.');
@@ -157,6 +167,7 @@
               if (!silent) showActionSuccess("Data Diperbarui", "Daftar antrean dan histori telah diperbarui.");
             },
             onFailure: msg => {
+              tutupKartu();
               if (!silent) showActionError("Gagal Memuat Data", msg);
               else saWarn('Data terbaru gagal dimuat, tampilan mungkin belum update. Cek sinyal lalu muat ulang.');
             }
